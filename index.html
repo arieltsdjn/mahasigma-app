@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahasigma — One App. Smarter Student Life.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mahasigma — Satu Aplikasi, Kehidupan Kuliah Lebih Cerdas</title>
 <meta name="description" content="Mahasigma adalah aplikasi produktivitas dan asisten pintar untuk mahasiswa. Kelola tugas, jadwal, catatan, dan pengingat dalam satu aplikasi.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mahasigma — Your Campus Life, Organized.">
-<meta property="og:description" content="Kelola aktivitas perkuliahan, tugas, jadwal, dan pengingat dalam satu aplikasi produktivitas untuk mahasiswa.">
+<meta property="og:title" content="Mahasigma — Kehidupan Kampus Lebih Terorganisasi">
+<meta property="og:description" content="Kelola tugas, jadwal, catatan, dan pengingat kuliahmu dalam satu aplikasi produktivitas untuk mahasiswa.">
 <meta property="og:url" content="https://example.com/">
 <meta property="og:image" content="https://example.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,109 +27,86 @@
   --bg: #FFFFFF;
   --bg-soft: #F8FAFC;
   --navy: #0B1020;
-  --navy-2: #131A2E;
   --text: #1E293B;
   --text-soft: #475569;
   --text-muted: #94A3B8;
   --border: #E2E8F0;
-  --radius-sm: 10px;
   --radius: 16px;
   --radius-lg: 24px;
-  --shadow-sm: 0 1px 2px rgba(15,23,42,.06);
   --shadow: 0 10px 30px -12px rgba(79,70,229,.25);
   --shadow-lg: 0 30px 60px -20px rgba(79,70,229,.35);
-  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px; --space-6: 96px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-y: clamp(64px, 9vw, 112px);
+  --space-5: clamp(32px, 4vw, 48px);
   --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2,.7,.2,1);
   --star: #F59E0B;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: var(--font);
-  color: var(--text);
-  background: var(--bg);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  font-family: var(--font); color: var(--text); background: var(--bg);
+  line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; border: none; background: none; }
 :focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; border-radius: 6px; }
-.container { width: min(1180px, 92%); margin-inline: auto; }
-.section { padding: var(--space-6) 0; position: relative; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--primary); background: var(--accent-soft);
-  padding: 6px 14px; border-radius: 999px; border: 1px solid #E0E7FF;
-}
+.container { width: min(1180px, 100% - var(--gutter) * 2); margin-inline: auto; }
+.section { padding: var(--section-y) 0; position: relative; }
 .section-title {
-  font-size: clamp(30px, 4.2vw, 48px); font-weight: 800; letter-spacing: -.025em;
-  line-height: 1.12; color: var(--navy); margin: 18px 0 14px;
+  font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -.025em;
+  line-height: 1.12; color: var(--navy); margin: 0 0 14px; text-wrap: balance;
 }
-.section-desc { font-size: 17px; color: var(--text-soft); max-width: 620px; }
+.section-desc { font-size: clamp(15px, 1.5vw, 17px); color: var(--text-soft); max-width: 620px; }
 .section-head { text-align: center; margin-bottom: var(--space-5); }
 .section-head .section-desc { margin-inline: auto; }
-.icon { width: 22px; height: 22px; stroke-width: 1.8; }
 
 /* Buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   padding: 14px 24px; border-radius: 12px; font-weight: 600; font-size: 15px;
   transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, color .25s, border-color .25s;
-  white-space: nowrap;
+  white-space: nowrap; min-height: 48px;
 }
-.btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--accent-violet));
-  color: #fff; box-shadow: 0 10px 24px -8px rgba(79,70,229,.6);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(79,70,229,.7); }
-.btn-ghost {
-  background: rgba(255,255,255,.04); color: #fff; border: 1px solid rgba(255,255,255,.18);
-  backdrop-filter: blur(8px);
-}
+.btn i, .btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px -8px rgba(79,70,229,.6); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 16px 32px -10px rgba(79,70,229,.7); }
+.btn-ghost { background: rgba(255,255,255,.04); color: #fff; border: 1px solid rgba(255,255,255,.18); }
 .btn-ghost:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
-.btn-light {
-  background: #fff; color: var(--primary-dark); box-shadow: 0 14px 30px -12px rgba(0,0,0,.35);
-}
+.btn-light { background: #fff; color: var(--primary-dark); box-shadow: 0 14px 30px -12px rgba(0,0,0,.35); }
 .btn-light:hover { transform: translateY(-2px); }
-.btn-outline {
-  background: #fff; color: var(--primary); border: 1px solid var(--border);
-}
-.btn-outline:hover { border-color: var(--primary-light); transform: translateY(-2px); }
 
 /* Navbar */
 .navbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   transition: background .3s, box-shadow .3s, border-color .3s;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid transparent; padding-top: env(safe-area-inset-top, 0px);
 }
 .navbar.scrolled {
-  background: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(14px);
+  background: rgba(255,255,255,.92); backdrop-filter: saturate(180%) blur(14px);
   border-bottom-color: var(--border); box-shadow: 0 6px 24px -18px rgba(15,23,42,.25);
 }
-.nav-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+.nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.02em; color: #fff; transition: color .3s; }
 .navbar.scrolled .logo { color: var(--navy); }
 .logo-mark {
   width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--primary), var(--accent-violet)); color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(79,70,229,.7);
+  background: var(--primary); color: #fff; flex-shrink: 0;
 }
 .logo-mark svg { width: 18px; height: 18px; }
-.nav-links { display: flex; align-items: center; gap: 34px; list-style: none; }
+.nav-links { display: flex; align-items: center; gap: clamp(20px, 2.6vw, 34px); list-style: none; }
 .nav-links a { font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,.78); position: relative; transition: color .25s; }
 .navbar.scrolled .nav-links a { color: var(--text-soft); }
 .nav-links a:hover, .nav-links a.active { color: #fff; }
 .navbar.scrolled .nav-links a:hover, .navbar.scrolled .nav-links a.active { color: var(--primary); }
 .nav-links a::after {
   content: ""; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px;
-  background: var(--accent-violet); border-radius: 2px; transition: width .3s var(--ease);
+  background: var(--primary-light); border-radius: 2px; transition: width .3s var(--ease);
 }
 .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
-.nav-cta { padding: 10px 18px; font-size: 14px; }
+.nav-cta { padding: 10px 18px; font-size: 14px; min-height: 40px; }
+.nav-right { display: flex; align-items: center; gap: 12px; }
 .menu-toggle {
   display: none; width: 44px; height: 44px; border-radius: 12px; place-items: center;
   color: #fff; border: 1px solid rgba(255,255,255,.2);
@@ -137,134 +114,80 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .navbar.scrolled .menu-toggle { color: var(--navy); border-color: var(--border); }
 .menu-toggle .icon { width: 20px; height: 20px; }
 .mobile-menu {
-  position: fixed; inset: 76px 0 auto 0; background: #fff; border-bottom: 1px solid var(--border);
-  padding: 20px 4% 28px; display: flex; flex-direction: column; gap: 6px;
-  transform: translateY(-120%); opacity: 0; transition: transform .4s var(--ease), opacity .3s; z-index: 99;
-  box-shadow: 0 20px 40px -20px rgba(15,23,42,.2);
+  position: fixed; top: calc(72px + env(safe-area-inset-top, 0px)); left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border);
+  padding: 16px var(--gutter) 24px; display: flex; flex-direction: column; gap: 4px;
+  transform: translateY(-120%); opacity: 0; visibility: hidden;
+  transition: transform .4s var(--ease), opacity .3s, visibility .4s; z-index: 99;
+  box-shadow: 0 20px 40px -20px rgba(15,23,42,.2); max-height: calc(100vh - 72px); overflow-y: auto;
 }
-.mobile-menu.open { transform: translateY(0); opacity: 1; }
+.mobile-menu.open { transform: translateY(0); opacity: 1; visibility: visible; }
 .mobile-menu a { padding: 14px 12px; border-radius: 12px; font-weight: 600; color: var(--navy); }
 .mobile-menu a:hover { background: var(--accent-soft); color: var(--primary); }
-.mobile-menu .btn { margin-top: 10px; }
+.mobile-menu .btn { margin-top: 10px; color: #fff; }
+.mobile-menu .btn:hover { color: #fff; background: var(--primary-dark); }
 
 /* Hero */
 .hero {
-  position: relative; min-height: 100vh; padding: 150px 0 110px; overflow: hidden;
-  background:
-    radial-gradient(900px 600px at 80% 10%, rgba(168,85,247,.35), transparent 60%),
-    radial-gradient(800px 600px at 10% 90%, rgba(59,130,246,.28), transparent 60%),
-    linear-gradient(160deg, #0B1020 0%, #14123A 55%, #0B1020 100%);
-  color: #fff; display: flex; align-items: center;
+  position: relative; min-height: 100svh; padding: calc(120px + env(safe-area-inset-top, 0px)) 0 clamp(64px, 8vw, 110px);
+  overflow: hidden; background: var(--navy); color: #fff; display: flex; align-items: center;
 }
 .hero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
   background-size: 56px 56px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
-.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--space-5); align-items: center; position: relative; }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 64px); align-items: center; position: relative; }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-size: 13px; color: rgba(255,255,255,.85);
 }
-.hero-badge .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary-light), var(--accent-violet)); }
+.hero-badge .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); flex-shrink: 0; }
 .hero-badge .dot svg { width: 12px; height: 12px; color: #fff; }
 .hero h1 {
-  font-size: clamp(42px, 6vw, 72px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em;
-  margin: 26px 0 22px;
+  font-size: clamp(44px, 8vw, 84px); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; margin: 24px 0 20px;
 }
-.gradient-text {
-  background: linear-gradient(120deg, #C4B5FD 0%, #818CF8 40%, #60A5FA 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+.accent-text { color: var(--primary-light); }
 .hero p.sub { font-size: clamp(16px, 1.6vw, 19px); color: rgba(255,255,255,.72); max-width: 540px; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
-.hero-note { margin-top: 28px; font-size: 14px; color: rgba(255,255,255,.55); display: flex; align-items: center; gap: 10px; }
-.hero-note svg { width: 16px; height: 16px; color: var(--primary-light); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero-note { margin-top: 26px; font-size: 14px; color: rgba(255,255,255,.55); display: flex; align-items: center; gap: 10px; }
+.hero-note svg { width: 16px; height: 16px; color: var(--primary-light); flex-shrink: 0; }
 
-/* Phone mockup */
-.phone-stage { position: relative; display: flex; justify-content: center; perspective: 1400px; }
-.phone-glow {
-  position: absolute; width: 440px; height: 440px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(129,140,248,.55), transparent 65%); filter: blur(30px); top: 50%; left: 50%; transform: translate(-50%,-50%);
-}
-.phone {
-  position: relative; width: 300px; height: 620px; border-radius: 46px; padding: 12px;
-  background: linear-gradient(145deg, #2A2F45, #0A0D18);
-  box-shadow: inset 0 0 0 2px #3B4160, 0 50px 90px -30px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.04);
-  transform: rotateY(-8deg) rotateX(4deg); transition: transform .6s var(--ease);
-  animation: float 7s ease-in-out infinite;
-}
-.phone:hover { transform: rotateY(-3deg) rotateX(2deg); }
-@keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
-.phone-screen {
-  width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #F5F6FB; color: var(--navy);
-  position: relative; display: flex; flex-direction: column;
-}
-.phone-notch {
-  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 92px; height: 26px; background: #000; border-radius: 20px; z-index: 3;
-}
-.app-status { display: flex; justify-content: space-between; padding: 14px 24px 6px; font-size: 11px; font-weight: 700; color: var(--navy); }
-.app-body { padding: 8px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; overflow: hidden; }
-.app-top { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
-.app-greet small { font-size: 10px; color: var(--text-muted); font-weight: 600; }
-.app-greet h4 { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
-.avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #C7D2FE, #DDD6FE); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--primary-dark); }
-.app-summary {
-  background: linear-gradient(135deg, var(--primary), var(--accent-violet)); color: #fff; border-radius: 18px; padding: 14px; position: relative; overflow: hidden;
-}
-.app-summary::after { content: ""; position: absolute; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.12); right: -30px; top: -40px; }
-.app-summary small { font-size: 10px; opacity: .85; font-weight: 600; }
-.app-summary .big { font-size: 22px; font-weight: 800; margin: 2px 0 8px; }
-.summary-row { display: flex; gap: 8px; position: relative; z-index: 1; }
-.summary-chip { background: rgba(255,255,255,.18); border-radius: 10px; padding: 6px 10px; font-size: 10px; font-weight: 600; }
-.progress-card { background: #fff; border-radius: 16px; padding: 12px; border: 1px solid #ECEEF5; }
-.progress-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 8px; }
-.progress-head span { color: var(--primary); }
-.bar { height: 7px; background: #E9ECF6; border-radius: 999px; overflow: hidden; }
-.bar span { display: block; height: 100%; width: 68%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--accent-blue)); animation: grow 2.2s var(--ease) both; }
-@keyframes grow { from { width: 0; } }
-.section-label { font-size: 11px; font-weight: 800; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-.section-label a { font-size: 10px; color: var(--primary); font-weight: 600; }
-.task-item { background: #fff; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; border: 1px solid #ECEEF5; }
-.check { width: 18px; height: 18px; border-radius: 6px; border: 2px solid #C7D2FE; flex-shrink: 0; }
-.check.done { background: var(--primary); border-color: var(--primary); position: relative; }
-.check.done::after { content: ""; position: absolute; left: 4px; top: 0px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.task-text { flex: 1; min-width: 0; }
-.task-text b { display: block; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.task-text small { font-size: 9.5px; color: var(--text-muted); }
-.tag { font-size: 9px; font-weight: 700; padding: 3px 7px; border-radius: 999px; }
-.tag.high { background: #FEE2E2; color: #B91C1C; }
-.tag.mid { background: #FEF3C7; color: #B45309; }
-.tag.low { background: #DCFCE7; color: #15803D; }
-.schedule-item { display: flex; gap: 10px; align-items: stretch; }
-.schedule-time { font-size: 9.5px; color: var(--text-muted); font-weight: 600; width: 34px; padding-top: 2px; }
-.schedule-card { flex: 1; border-radius: 12px; padding: 8px 10px; color: #fff; font-size: 10px; font-weight: 600; }
-.schedule-card small { display: block; font-size: 9px; opacity: .85; font-weight: 500; }
-.sc-1 { background: linear-gradient(135deg, #6366F1, #818CF8); }
-.sc-2 { background: linear-gradient(135deg, #A855F7, #C084FC); }
-.sc-3 { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
-.quick-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.qa { background: #fff; border-radius: 14px; padding: 10px 4px; text-align: center; border: 1px solid #ECEEF5; font-size: 9px; font-weight: 600; color: var(--text-soft); }
-.qa i { width: 30px; height: 30px; margin: 0 auto 6px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--primary); }
-.qa i svg { width: 15px; height: 15px; }
+/* Hero phone stage */
+.phone-stage { position: relative; display: flex; justify-content: center; }
 .float-chip {
-  position: absolute; background: rgba(255,255,255,.96); color: var(--navy); border-radius: 16px; padding: 12px 14px;
+  position: absolute; background: #fff; color: var(--navy); border-radius: 16px; padding: 12px 14px;
   box-shadow: 0 24px 48px -16px rgba(0,0,0,.45); display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;
   animation: float 6s ease-in-out infinite; z-index: 4; white-space: nowrap;
 }
+@keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 .float-chip small { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; }
 .float-chip .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--primary); }
 .float-chip .ic svg { width: 17px; height: 17px; }
-.chip-1 { top: 14%; left: -30px; }
-.chip-2 { bottom: 12%; right: -26px; animation-delay: -3s; }
+.chip-1 { top: 12%; left: -24px; }
+.chip-2 { bottom: 10%; right: -20px; animation-delay: -3s; }
+
+/* Screenshot placeholders (mobile ratio 9:19.5) */
+.shot-frame { width: min(100%, 260px); margin: 0 auto; position: relative; z-index: 2; }
+.shot-placeholder {
+  position: relative; width: 100%; aspect-ratio: 9 / 19.5; border-radius: 32px; overflow: hidden;
+  background: #F1F5F9; border: 2px dashed #CBD5E1;
+  display: grid; place-items: center; text-align: center; color: var(--primary); padding: 20px;
+}
+.shot-placeholder .shot-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.shot-placeholder i, .shot-placeholder svg { width: 32px; height: 32px; }
+.shot-placeholder strong { font-size: 14px; color: var(--navy); }
+.shot-placeholder small { font-size: 12px; color: var(--text-soft); }
+.shot-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.showcase-shot { width: min(100%, 230px); }
+.showcase-visual { position: relative; display: flex; justify-content: center; }
 
 /* Highlights */
 .highlights { padding: 0; margin-top: -54px; position: relative; z-index: 5; }
 .highlight-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #fff; border-radius: var(--radius-lg);
+  display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: var(--radius-lg);
   border: 1px solid var(--border); box-shadow: var(--shadow-lg); overflow: hidden;
 }
-.hl { padding: 28px 24px; display: flex; gap: 14px; align-items: flex-start; border-right: 1px solid var(--border); transition: background .3s; }
+.hl { padding: 26px 22px; display: flex; gap: 14px; align-items: flex-start; border-right: 1px solid var(--border); transition: background .3s; }
 .hl:last-child { border-right: none; }
 .hl:hover { background: var(--bg-soft); }
 .hl-ic { width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; display: grid; place-items: center; background: var(--accent-soft); color: var(--primary); }
@@ -275,141 +198,51 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .features { background: var(--bg-soft); }
 .feature-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
 .fcard {
-  grid-column: span 4; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px;
-  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; position: relative; overflow: hidden;
+  grid-column: span 4; background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(24px, 2.5vw, 30px);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; position: relative;
   display: flex; flex-direction: column; gap: 12px;
 }
-.fcard::before {
-  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .4s;
-  background: radial-gradient(400px circle at var(--mx,50%) var(--my,0%), rgba(129,140,248,.14), transparent 60%);
-}
 .fcard:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: #C7D2FE; }
-.fcard:hover::before { opacity: 1; }
 .fcard .f-ic {
   width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--accent-soft), #F3E8FF); color: var(--primary); border: 1px solid #E0E7FF;
+  background: var(--accent-soft); color: var(--primary); border: 1px solid #E0E7FF;
   transition: transform .35s var(--ease);
 }
-.fcard:hover .f-ic { transform: scale(1.08) rotate(-4deg); }
+.fcard:hover .f-ic { transform: scale(1.06); }
 .fcard .f-ic svg { width: 24px; height: 24px; }
 .fcard h3 { font-size: 19px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
 .fcard p { font-size: 15px; color: var(--text-soft); }
-.fcard .f-num { position: absolute; top: 28px; right: 30px; font-size: 13px; font-weight: 700; color: #C7D2FE; }
-.fcard.wide { grid-column: span 8; flex-direction: row; align-items: center; gap: 30px; }
-.fcard.wide .f-body { display: flex; flex-direction: column; gap: 12px; flex: 1; }
-.fcard.wide .f-visual { flex: 1; min-width: 0; }
-.fcard.dark {
-  background: linear-gradient(145deg, #0B1020, #1B1748); color: #fff; border-color: transparent;
-}
+.fcard .f-num { position: absolute; top: 26px; right: 28px; font-size: 13px; font-weight: 700; color: #C7D2FE; }
+.fcard.col-8 { grid-column: span 8; }
+.fcard.dark { background: var(--navy); color: #fff; border-color: transparent; }
 .fcard.dark h3 { color: #fff; }
 .fcard.dark p { color: rgba(255,255,255,.7); }
 .fcard.dark .f-ic { background: rgba(255,255,255,.08); color: #C4B5FD; border-color: rgba(255,255,255,.12); }
 .fcard.dark .f-num { color: rgba(255,255,255,.25); }
-.fcard.dark::before { background: radial-gradient(400px circle at var(--mx,50%) var(--my,0%), rgba(168,85,247,.25), transparent 60%); }
-.fcard.dark:hover { border-color: rgba(168,85,247,.4); }
-.fcard.col-4 { grid-column: span 4; }
-.fcard.col-6 { grid-column: span 6; }
-.fcard.col-8 { grid-column: span 8; }
-.fcard.col-12 { grid-column: span 12; flex-direction: row; align-items: center; gap: 30px; }
-.fcard.col-12 .f-body { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-.fcard.col-12 .f-visual { flex: 1.1; }
-.mini-bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; padding: 10px 6px 0; border-bottom: 1px solid var(--border); }
-.mini-bars span { flex: 1; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, var(--accent-violet), var(--primary)); opacity: .85; transition: transform .4s var(--ease); transform-origin: bottom; }
-.fcard:hover .mini-bars span { transform: scaleY(1.04); }
-.mini-bars span:nth-child(1){ height: 40%; } .mini-bars span:nth-child(2){ height: 62%; } .mini-bars span:nth-child(3){ height: 48%; } .mini-bars span:nth-child(4){ height: 80%; } .mini-bars span:nth-child(5){ height: 70%; } .mini-bars span:nth-child(6){ height: 92%; }
-.alarm-visual {
-  height: 150px; border-radius: 20px; background: linear-gradient(160deg, #1E1B4B, #0F172A); position: relative; display: grid; place-items: center; overflow: hidden;
-}
-.alarm-visual .ring { position: absolute; width: 90px; height: 90px; border-radius: 50%; border: 2px solid rgba(196,181,253,.5); animation: pulse 2.4s ease-out infinite; }
-.alarm-visual .ring:nth-child(2) { animation-delay: .8s; }
-.alarm-visual .ring:nth-child(3) { animation-delay: 1.6s; }
-@keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
-.alarm-visual .time { font-size: 30px; font-weight: 800; color: #fff; position: relative; letter-spacing: -.02em; }
-.notes-visual { display: flex; flex-direction: column; gap: 10px; }
-.note-line { height: 10px; border-radius: 6px; background: linear-gradient(90deg, #E0E7FF, #F3E8FF); }
-.note-line.s { width: 60%; } .note-line.m { width: 80%; } .note-line.w { width: 100%; }
-.ai-visual {
-  background: var(--bg-soft); border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
-}
-.bubble { font-size: 13px; padding: 10px 14px; border-radius: 14px; max-width: 85%; }
-.bubble.user { background: #fff; border: 1px solid var(--border); align-self: flex-end; color: var(--text); }
-.bubble.ai { background: linear-gradient(135deg, var(--primary), var(--accent-violet)); color: #fff; align-self: flex-start; }
-.dash-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.dash-visual div { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 12px; color: var(--text-soft); }
-.dash-visual b { display: block; font-size: 22px; color: var(--navy); font-weight: 800; }
-.cal-visual { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-.cal-visual span { aspect-ratio: 1; border-radius: 8px; background: var(--bg-soft); border: 1px solid var(--border); display: grid; place-items: center; font-size: 11px; font-weight: 600; color: var(--text-soft); }
-.cal-visual span.on { background: linear-gradient(135deg, var(--primary), var(--accent-violet)); color: #fff; border-color: transparent; }
-.cal-visual span.dot { background: #EEF2FF; color: var(--primary); }
-.task-visual { display: flex; flex-direction: column; gap: 8px; }
-.task-visual .t { display: flex; align-items: center; gap: 10px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--navy); }
-.task-visual .t .check { width: 16px; height: 16px; }
+.fcard.dark:hover { border-color: rgba(129,140,248,.4); }
 
 /* Showcase */
 .showcase { background: #fff; }
 .showcase-row {
-  display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: center; margin-top: 110px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center;
 }
-.showcase-row:first-of-type { margin-top: 0; }
+.showcase-row + .showcase-row { margin-top: clamp(72px, 9vw, 110px); }
 .showcase-row.reverse .showcase-text { order: 2; }
-.showcase-text .eyebrow { margin-bottom: 4px; }
-.showcase-text h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.02em; color: var(--navy); line-height: 1.15; margin-bottom: 16px; }
-.showcase-text p { font-size: 16.5px; color: var(--text-soft); }
-.showcase-list { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+.showcase-text h3 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; letter-spacing: -.02em; color: var(--navy); line-height: 1.18; margin-bottom: 14px; text-wrap: balance; }
+.showcase-text p { font-size: clamp(15px, 1.4vw, 16.5px); color: var(--text-soft); }
+.showcase-text .tag-label { display: block; font-size: 13px; font-weight: 700; color: var(--primary); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+.showcase-list { list-style: none; margin-top: 20px; display: grid; gap: 12px; }
 .showcase-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: var(--text); }
 .showcase-list li svg { width: 20px; height: 20px; color: var(--primary); flex-shrink: 0; margin-top: 2px; }
-.showcase-visual { position: relative; display: flex; justify-content: center; }
-.showcase-visual .glass {
-  width: min(100%, 460px); border-radius: 28px; padding: 22px; background: linear-gradient(160deg, #FFFFFF, #F5F3FF);
-  border: 1px solid #E0E7FF; box-shadow: var(--shadow-lg); transition: transform .5s var(--ease);
-}
-.showcase-row:hover .glass { transform: translateY(-6px); }
-.win-top { display: flex; gap: 6px; margin-bottom: 16px; }
-.win-top span { width: 10px; height: 10px; border-radius: 50%; background: #E2E8F0; }
-.win-top span:nth-child(1) { background: #FCA5A5; } .win-top span:nth-child(2) { background: #FCD34D; } .win-top span:nth-child(3) { background: #86EFAC; }
-.win-title { font-weight: 800; font-size: 16px; color: var(--navy); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-.win-title small { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.kanban .col { background: var(--bg-soft); border-radius: 14px; padding: 10px; border: 1px solid var(--border); min-height: 240px; }
-.kanban .col h5 { font-size: 11px; font-weight: 800; color: var(--text-soft); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .05em; }
-.kcard { background: #fff; border-radius: 10px; padding: 10px; font-size: 12px; font-weight: 600; color: var(--navy); border: 1px solid var(--border); margin-bottom: 8px; box-shadow: var(--shadow-sm); }
-.kcard small { display: block; font-size: 10px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
-.cal-big { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-.cal-big .hd { font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: center; }
-.cal-big .d { aspect-ratio: 1.1; border-radius: 12px; background: #fff; border: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
-.cal-big .d i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent-violet); }
-.cal-big .d.today { background: linear-gradient(135deg, var(--primary), var(--accent-violet)); color: #fff; border-color: transparent; }
-.cal-big .d.today i { background: #fff; }
-.remind {
-  display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 16px; padding: 14px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); margin-bottom: 10px;
-}
-.remind .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft); color: var(--primary); display: grid; place-items: center; flex-shrink: 0; }
-.remind .ic svg { width: 18px; height: 18px; }
-.remind b { font-size: 13.5px; color: var(--navy); display: block; }
-.remind small { font-size: 11.5px; color: var(--text-muted); }
-.remind .time-tag { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--primary); background: var(--accent-soft); padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
-.ai-panel { display: flex; flex-direction: column; gap: 12px; }
-.ai-panel .bubble { font-size: 13.5px; }
-.ai-input { margin-top: 6px; display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; color: var(--text-muted); font-size: 13px; }
-.ai-input svg { width: 16px; height: 16px; color: var(--primary); }
-.typing { display: inline-flex; gap: 4px; padding: 10px 14px; background: linear-gradient(135deg, var(--primary), var(--accent-violet)); border-radius: 14px; align-self: flex-start; }
-.typing span { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: blink 1.2s infinite; }
-.typing span:nth-child(2) { animation-delay: .2s; } .typing span:nth-child(3) { animation-delay: .4s; }
-@keyframes blink { 0%,80%,100% { opacity: .25; } 40% { opacity: 1; } }
 
 /* Why */
 .why { background: var(--navy); color: #fff; overflow: hidden; position: relative; }
-.why::before {
-  content: ""; position: absolute; width: 700px; height: 700px; border-radius: 50%; top: -300px; right: -200px;
-  background: radial-gradient(circle, rgba(139,92,246,.35), transparent 65%); pointer-events: none;
-}
 .why .section-title { color: #fff; }
 .why .section-desc { color: rgba(255,255,255,.65); }
-.why .eyebrow { background: rgba(255,255,255,.07); color: #C4B5FD; border-color: rgba(255,255,255,.12); }
 .why-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-5); align-items: start; position: relative; }
 .why-list { display: grid; gap: 14px; }
 .why-item {
-  display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: var(--radius);
+  display: flex; gap: 18px; align-items: flex-start; padding: 20px 22px; border-radius: var(--radius);
   background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);
   transition: background .3s, border-color .3s, transform .3s var(--ease);
 }
@@ -418,13 +251,13 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .why-item h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; color: #fff; }
 .why-item p { font-size: 14.5px; color: rgba(255,255,255,.62); }
 .why-stack {
-  position: sticky; top: 110px; border-radius: 28px; padding: 30px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-  border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6);
+  position: sticky; top: 100px; border-radius: 28px; padding: clamp(24px, 3vw, 30px); background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
 }
 .why-stack h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #C4B5FD; margin-bottom: 18px; font-weight: 700; }
 .compare { display: grid; gap: 12px; }
 .compare-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.25); font-size: 14px; color: rgba(255,255,255,.7); }
-.compare-row.good { background: linear-gradient(135deg, rgba(79,70,229,.45), rgba(168,85,247,.35)); color: #fff; font-weight: 600; }
+.compare-row.good { background: rgba(79,70,229,.35); color: #fff; font-weight: 600; }
 .compare-row svg { width: 18px; height: 18px; }
 .compare-row.good svg { color: #C4B5FD; }
 .compare-row:not(.good) svg { color: rgba(255,255,255,.35); }
@@ -432,11 +265,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 /* Reviews */
 .reviews { background: #fff; }
 .rating-summary {
-  display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: center;
-  max-width: 760px; margin: 0 auto var(--space-5); padding: 28px 32px; border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, #FFFFFF, #F5F3FF); border: 1px solid #E0E7FF; box-shadow: var(--shadow);
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-4, 32px); align-items: center;
+  max-width: 760px; margin: 0 auto var(--space-5); padding: clamp(22px, 3vw, 28px) clamp(22px, 3vw, 32px); border-radius: var(--radius-lg);
+  background: var(--bg-soft); border: 1px solid var(--border);
 }
-.rating-score { text-align: center; padding-right: 32px; border-right: 1px solid #E0E7FF; }
+.rating-score { text-align: center; padding-right: 32px; border-right: 1px solid var(--border); }
 .rating-score .num { font-size: 56px; font-weight: 800; color: var(--navy); line-height: 1; letter-spacing: -.03em; }
 .rating-score .out { font-size: 14px; color: var(--text-muted); font-weight: 600; margin-top: 6px; }
 .stars { display: inline-flex; gap: 3px; color: var(--star); }
@@ -445,9 +278,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .stars .empty { color: #E2E8F0; }
 .stars .empty svg { fill: #E2E8F0; stroke: #E2E8F0; }
 .rating-bars { display: grid; gap: 10px; }
-.rb-row { display: grid; grid-template-columns: 56px 1fr 40px; align-items: center; gap: 12px; font-size: 13px; color: var(--text-soft); font-weight: 600; }
+.rb-row { display: grid; grid-template-columns: 70px 1fr 40px; align-items: center; gap: 12px; font-size: 13px; color: var(--text-soft); font-weight: 600; }
 .rb-row .rb-track { height: 8px; background: #E9ECF6; border-radius: 999px; overflow: hidden; }
-.rb-row .rb-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--accent-violet)); width: 0; transition: width 1.2s var(--ease); }
+.rb-row .rb-fill { display: block; height: 100%; border-radius: inherit; background: var(--primary); width: 0; transition: width 1.2s var(--ease); }
 .rb-row .rb-pct { text-align: right; color: var(--text-muted); }
 .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .rcard {
@@ -458,13 +291,12 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .rcard-head { display: flex; align-items: center; gap: 12px; }
 .r-avatar {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
-  font-weight: 800; font-size: 15px; color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent-violet));
+  font-weight: 800; font-size: 15px; color: #fff; background: var(--primary);
 }
-.r-avatar.b { background: linear-gradient(135deg, var(--accent-blue), var(--primary-light)); }
-.r-avatar.c { background: linear-gradient(135deg, var(--accent-violet), #EC4899); }
+.r-avatar.b { background: var(--accent-blue); }
+.r-avatar.c { background: var(--accent-violet); }
 .r-name { font-weight: 700; color: var(--navy); font-size: 15px; line-height: 1.3; }
 .r-meta { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
-.rcard .stars { font-size: 0; }
 .rcard p.quote { font-size: 15px; color: var(--text-soft); line-height: 1.65; }
 .rcard .r-tag {
   align-self: flex-start; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--accent-soft);
@@ -475,21 +307,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 /* Download */
 .download { padding: 0; }
 .download-card {
-  position: relative; border-radius: 32px; overflow: hidden; padding: 84px 40px; text-align: center; color: #fff;
-  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #A855F7 100%);
-  box-shadow: var(--shadow-lg);
+  position: relative; border-radius: 32px; overflow: hidden; padding: clamp(56px, 8vw, 84px) clamp(24px, 4vw, 40px); text-align: center; color: #fff;
+  background: var(--primary); box-shadow: var(--shadow-lg);
 }
-.download-card::before, .download-card::after {
-  content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.12); pointer-events: none;
-}
-.download-card::before { width: 420px; height: 420px; top: -180px; left: -120px; }
-.download-card::after { width: 360px; height: 360px; bottom: -180px; right: -100px; background: rgba(255,255,255,.08); }
-.download-card > * { position: relative; z-index: 1; }
-.download-card h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; max-width: 760px; margin: 0 auto 18px; }
-.download-card p { font-size: 17px; color: rgba(255,255,255,.85); max-width: 580px; margin: 0 auto 36px; }
+.download-card h2 { font-size: clamp(28px, 4.6vw, 52px); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; max-width: 760px; margin: 20px auto 18px; text-wrap: balance; }
+.download-card p { font-size: clamp(15px, 1.5vw, 17px); color: rgba(255,255,255,.85); max-width: 580px; margin: 0 auto 32px; }
 .download-card .btn-light { padding: 16px 28px; font-size: 16px; }
 .download-meta { margin-top: 22px; font-size: 13.5px; color: rgba(255,255,255,.75); display: inline-flex; align-items: center; gap: 8px; }
 .download-meta svg { width: 16px; height: 16px; }
+.download-card .eyebrow-light { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #fff; }
+.download-card .eyebrow-light svg { width: 18px; height: 18px; }
 
 /* FAQ */
 .faq { background: var(--bg-soft); }
@@ -501,7 +328,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .faq-item.open { border-color: #C7D2FE; box-shadow: var(--shadow); }
 .faq-q {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left;
-  padding: 22px 26px; font-size: 16.5px; font-weight: 700; color: var(--navy);
+  padding: 20px 24px; font-size: 16px; font-weight: 700; color: var(--navy);
 }
 .faq-q:hover { color: var(--primary); }
 .faq-icon {
@@ -511,10 +338,10 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .faq-icon svg { width: 16px; height: 16px; }
 .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--primary); color: #fff; }
 .faq-a { max-height: 0; overflow: hidden; transition: max-height .45s var(--ease); }
-.faq-a-inner { padding: 0 26px 24px; font-size: 15.5px; color: var(--text-soft); }
+.faq-a-inner { padding: 0 24px 22px; font-size: 15px; color: var(--text-soft); }
 
 /* Footer */
-.footer { background: var(--navy); color: rgba(255,255,255,.7); padding: 80px 0 36px; }
+.footer { background: var(--navy); color: rgba(255,255,255,.7); padding: 72px 0 32px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-5); }
 .footer .logo { color: #fff; }
 .footer-desc { margin-top: 16px; font-size: 14.5px; max-width: 340px; }
@@ -523,76 +350,101 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .footer ul a { font-size: 14.5px; transition: color .25s; }
 .footer ul a:hover { color: #C4B5FD; }
 .footer-bottom {
-  margin-top: 60px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08);
+  margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.08);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 13.5px;
 }
 
 /* Reveal */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
 .reveal.visible { opacity: 1; transform: none; }
-.reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; } .reveal.d4 { transition-delay: .32s; }
+.reveal.d1 { transition-delay: .08s; } .reveal.d2 { transition-delay: .16s; } .reveal.d3 { transition-delay: .24s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* Responsive */
-@media (max-width: 1100px) {
-  .fcard, .fcard.wide, .fcard.col-8, .fcard.col-12 { grid-column: span 6; }
-  .fcard.col-12 { flex-direction: column; align-items: flex-start; }
-  .fcard.wide { flex-direction: column; align-items: flex-start; }
-  .fcard.col-4, .fcard.col-6 { grid-column: span 6; }
+/* ===== Responsive ===== */
+
+/* Large desktop */
+@media (min-width: 1440px) {
+  .container { width: min(1280px, 100% - var(--gutter) * 2); }
 }
+
+/* Laptop / small desktop */
+@media (max-width: 1200px) {
+  .nav-links { gap: 22px; }
+  .review-grid { gap: 16px; }
+}
+
+/* Tablet landscape & below */
+@media (max-width: 1024px) {
+  .fcard, .fcard.col-8 { grid-column: span 6; }
+  .fcard.col-8 { grid-column: span 12; flex-direction: row; align-items: center; }
+  .highlight-grid { grid-template-columns: repeat(2, 1fr); }
+  .hl:nth-child(2) { border-right: none; }
+  .hl:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .showcase-shot { width: min(100%, 220px); }
+  .why-stack { position: static; }
+}
+
+/* Tablet portrait / hero stacks */
 @media (max-width: 960px) {
   .nav-links, .nav-cta { display: none; }
   .menu-toggle { display: grid; }
+  .hero { min-height: auto; }
   .hero-grid { grid-template-columns: 1fr; text-align: center; }
   .hero p.sub { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .hero-note { justify-content: center; }
-  .phone-stage { margin-top: 30px; }
+  .phone-stage { margin-top: 20px; }
   .float-chip { display: none; }
-  .highlight-grid { grid-template-columns: repeat(2, 1fr); }
-  .hl:nth-child(2) { border-right: none; }
-  .hl:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-  .showcase-row, .why-layout { grid-template-columns: 1fr; gap: 50px; }
+  .showcase-row, .why-layout { grid-template-columns: 1fr; }
   .showcase-row.reverse .showcase-text { order: 0; }
-  .why-stack { position: static; }
+  .showcase-row { text-align: center; }
+  .showcase-row .showcase-list li { text-align: left; justify-content: flex-start; }
+  .showcase-visual { order: -1; }
   .review-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-grid .rcard:last-child { grid-column: span 2; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: span 2; }
 }
-@media (max-width: 720px) {
-  .section { padding: 84px 0; }
-  .fcard, .fcard.wide, .fcard.col-4, .fcard.col-6, .fcard.col-8, .fcard.col-12 { grid-column: span 12; }
-  .fcard.col-12 .f-visual { width: 100%; }
+
+/* Tablet portrait & phone landscape */
+@media (max-width: 768px) {
+  .fcard, .fcard.col-8 { grid-column: span 12; flex-direction: column; align-items: flex-start; }
   .feature-grid { gap: 14px; }
   .highlight-grid { grid-template-columns: 1fr; }
   .hl { border-right: none; border-bottom: 1px solid var(--border); }
-  .hl:last-child { border-bottom: none; }
   .hl:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
-  .hero { padding: 120px 0 80px; min-height: auto; }
-  .hero-actions .btn { width: 100%; }
-  .phone { width: 268px; height: 556px; }
-  .phone-glow { width: 320px; height: 320px; }
-  .rating-summary { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
-  .rating-score { border-right: none; border-bottom: 1px solid #E0E7FF; padding: 0 0 20px; padding-right: 0; }
+  .hl:last-child { border-bottom: none; }
+  .rating-summary { grid-template-columns: 1fr; text-align: center; gap: 20px; }
+  .rating-score { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 20px; }
+  .rb-row { grid-template-columns: 60px 1fr 36px; }
   .review-grid { grid-template-columns: 1fr; }
-  .download-card { padding: 60px 24px; border-radius: 24px; }
+  .review-grid .rcard:last-child { grid-column: auto; }
+  .download-card { border-radius: 24px; }
+  .footer-bottom { flex-direction: column; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; }
+  .hero-badge { font-size: 12px; text-align: left; }
+  .shot-frame { width: min(100%, 230px); }
+  .showcase-shot { width: min(100%, 210px); }
+  .faq-q { padding: 18px 20px; font-size: 15px; }
+  .faq-a-inner { padding: 0 20px 20px; }
+}
+
+/* Small phone */
+@media (max-width: 380px) {
+  .logo { font-size: 17px; }
+  .menu-toggle { width: 40px; height: 40px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-grid > div:first-child { grid-column: auto; }
-  .footer-bottom { flex-direction: column; }
-  .faq-q { padding: 18px 20px; font-size: 15.5px; }
-  .faq-a-inner { padding: 0 20px 20px; }
-  .kanban { grid-template-columns: 1fr; }
-  .kanban .col { min-height: auto; }
-  .cal-big .d { aspect-ratio: auto; padding: 10px 0; }
-}
-@media (max-width: 420px) {
-  .phone { width: 240px; height: 500px; border-radius: 40px; }
-  .quick-actions { gap: 6px; }
-  .float-chip { display: none; }
+  .shot-frame { width: min(100%, 200px); }
 }
 </style>
 </head>
@@ -607,15 +459,15 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     </a>
     <nav aria-label="Navigasi utama">
       <ul class="nav-links">
-        <li><a href="#features" class="nav-link">Fitur</a></li>
-        <li><a href="#why" class="nav-link">Keunggulan</a></li>
-        <li><a href="#showcase" class="nav-link">Preview</a></li>
-        <li><a href="#reviews" class="nav-link">Review</a></li>
-        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#features">Fitur</a></li>
+        <li><a href="#why">Keunggulan</a></li>
+        <li><a href="#showcase">Preview</a></li>
+        <li><a href="#reviews">Review</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <div style="display:flex;align-items:center;gap:12px">
-      <a href="#download" class="btn btn-primary nav-cta">Download App</a>
+    <div class="nav-right">
+      <a href="#download" class="btn btn-primary nav-cta">Unduh Aplikasi</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu">
         <i data-lucide="menu"></i>
       </button>
@@ -629,7 +481,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="#showcase">Preview</a>
   <a href="#reviews">Review</a>
   <a href="#faq">FAQ</a>
-  <a href="#download" class="btn btn-primary">Download App</a>
+  <a href="#download" class="btn btn-primary">Unduh Aplikasi</a>
 </div>
 
 <main id="top">
@@ -640,82 +492,33 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     <div class="hero-content reveal">
       <span class="hero-badge">
         <span class="dot"><i data-lucide="check"></i></span>
-        Designed for students. Built for productivity.
+        Dirancang untuk mahasiswa. Dibangun untuk produktivitas.
       </span>
-      <h1 id="hero-title">Your Campus Life, <span class="gradient-text">Organized.</span></h1>
-      <p class="sub">Manage your academic life, stay on track, and make every day more productive with Mahasigma.</p>
+      <h1 id="hero-title">Mahasigma</h1>
+      <p class="sub">Kelola kehidupan akademikmu, tetap on track, dan buat setiap hari lebih produktif bersama Mahasigma.</p>
       <div class="hero-actions">
-        <a href="#download" class="btn btn-primary"><i data-lucide="download"></i> Download for Android</a>
-        <a href="#features" class="btn btn-ghost"><i data-lucide="arrow-down-right"></i> Explore Features</a>
+        <a href="#download" class="btn btn-primary"><i data-lucide="download"></i> Unduh untuk Android</a>
+        <a href="#features" class="btn btn-ghost"><i data-lucide="arrow-down-right"></i> Lihat Fitur</a>
       </div>
-      <p class="hero-note"><i data-lucide="shield-check"></i> One App. Smarter Student Life.</p>
+      <p class="hero-note"><i data-lucide="shield-check"></i> Satu Aplikasi. Kehidupan Mahasiswa Lebih Cerdas.</p>
     </div>
 
     <div class="phone-stage reveal d2">
-      <div class="phone-glow"></div>
       <div class="float-chip chip-1">
         <span class="ic"><i data-lucide="bell-ring"></i></span>
         <div>Pengingat Tugas<small>Dalam 30 menit</small></div>
       </div>
       <div class="float-chip chip-2">
         <span class="ic"><i data-lucide="trending-up"></i></span>
-        <div>Progress Minggu Ini<small>+12% dari minggu lalu</small></div>
+        <div>Progres Minggu Ini<small>Terus bertambah</small></div>
       </div>
-
-      <div class="phone" aria-label="Mockup aplikasi Mahasigma">
-        <div class="phone-screen">
-          <div class="phone-notch"></div>
-          <div class="app-status"><span>09:41</span><span>●●● 100%</span></div>
-          <div class="app-body">
-            <div class="app-top">
-              <div class="app-greet">
-                <small>Selamat pagi</small>
-                <h4>Halo, Rizky</h4>
-              </div>
-              <div class="avatar">R</div>
-            </div>
-
-            <div class="app-summary">
-              <small>Ringkasan hari ini</small>
-              <div class="big">3 tugas · 2 kelas</div>
-              <div class="summary-row">
-                <span class="summary-chip">1 deadline besok</span>
-                <span class="summary-chip">2 pengingat</span>
-              </div>
-            </div>
-
-            <div class="progress-card">
-              <div class="progress-head"><span>68%</span> Progress tugas minggu ini</div>
-              <div class="bar"><span></span></div>
-            </div>
-
-            <div class="section-label">Jadwal kuliah <a href="#showcase">Lihat semua</a></div>
-            <div class="schedule-item">
-              <div class="schedule-time">08:00</div>
-              <div class="schedule-card sc-1">Algoritma &amp; Struktur Data<small>Ruang B.204</small></div>
-            </div>
-            <div class="schedule-item">
-              <div class="schedule-time">10:30</div>
-              <div class="schedule-card sc-2">Basis Data<small>Lab Komputer 2</small></div>
-            </div>
-
-            <div class="section-label">Daftar tugas</div>
-            <div class="task-item">
-              <span class="check done"></span>
-              <div class="task-text"><b>Laporan praktikum 3</b><small>Selesai</small></div>
-            </div>
-            <div class="task-item">
-              <span class="check"></span>
-              <div class="task-text"><b>Esai Pancasila</b><small>Besok, 23.59</small></div>
-              <span class="tag high">Tinggi</span>
-            </div>
-
-            <div class="quick-actions">
-              <div class="qa"><i data-lucide="plus"></i>Tugas</div>
-              <div class="qa"><i data-lucide="calendar"></i>Jadwal</div>
-              <div class="qa"><i data-lucide="notebook-pen"></i>Catatan</div>
-              <div class="qa"><i data-lucide="sparkles"></i>AI</div>
-            </div>
+      <div class="shot-frame">
+        <div class="shot-placeholder" role="img" aria-label="Screenshot dashboard Mahasigma">
+          <!-- Ganti dengan: <img src="screenshot-dashboard.png" alt="Dashboard Mahasigma"> -->
+          <div class="shot-inner">
+            <i data-lucide="image-plus"></i>
+            <strong>Screenshot Dashboard</strong>
+            <small>1080 × 2340 px</small>
           </div>
         </div>
       </div>
@@ -729,19 +532,19 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     <div class="highlight-grid reveal">
       <div class="hl">
         <div class="hl-ic"><i data-lucide="layout-grid"></i></div>
-        <div><h3>All-in-One Student Workspace</h3><p>Satu ruang kerja untuk seluruh kebutuhan akademik.</p></div>
+        <div><h3>Ruang Kerja Terpadu</h3><p>Satu ruang kerja untuk seluruh kebutuhan akademik.</p></div>
       </div>
       <div class="hl">
         <div class="hl-ic"><i data-lucide="list-checks"></i></div>
-        <div><h3>Smart Task Management</h3><p>Tugas tertata dengan prioritas dan status yang jelas.</p></div>
+        <div><h3>Manajemen Tugas Cerdas</h3><p>Tugas tertata dengan prioritas dan status yang jelas.</p></div>
       </div>
       <div class="hl">
         <div class="hl-ic"><i data-lucide="bell"></i></div>
-        <div><h3>Personalized Reminders</h3><p>Pengingat yang menyesuaikan ritme aktivitasmu.</p></div>
+        <div><h3>Pengingat Personal</h3><p>Pengingat yang menyesuaikan ritme aktivitasmu.</p></div>
       </div>
       <div class="hl">
         <div class="hl-ic"><i data-lucide="target"></i></div>
-        <div><h3>Built for Student Productivity</h3><p>Dirancang khusus untuk membantu kebiasaan belajar.</p></div>
+        <div><h3>Dibuat untuk Produktivitas</h3><p>Dirancang khusus untuk membantu kebiasaan belajar.</p></div>
       </div>
     </div>
   </div>
@@ -751,96 +554,65 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section features" id="features" aria-labelledby="features-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><i data-lucide="layers"></i> Fitur</span>
-      <h2 class="section-title" id="features-title">Everything You Need. One Place.</h2>
+      <h2 class="section-title" id="features-title">Semua yang Kamu Butuhkan. Dalam Satu Tempat.</h2>
       <p class="section-desc">Delapan fitur inti yang saling terhubung untuk membuat hari kuliahmu lebih terarah.</p>
     </div>
 
     <div class="feature-grid">
       <article class="fcard col-8 dark reveal" data-glow>
         <span class="f-num">01</span>
-        <div class="f-body">
-          <div class="f-ic"><i data-lucide="layout-dashboard"></i></div>
-          <h3>Smart Dashboard</h3>
-          <p>Semua informasi penting ditampilkan dalam satu dashboard yang terorganisasi.</p>
-        </div>
-        <div class="f-visual" style="flex:1;min-width:0">
-          <div class="dash-visual" style="background:none;border:none">
-            <div style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.6)">Tugas aktif<b style="color:#fff">7</b></div>
-            <div style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:rgba(255,255,255,.6)">Kelas hari ini<b style="color:#fff">3</b></div>
-          </div>
-        </div>
+        <div class="f-ic"><i data-lucide="layout-dashboard"></i></div>
+        <h3>Dashboard Cerdas</h3>
+        <p>Semua informasi penting ditampilkan dalam satu dashboard yang terorganisasi.</p>
       </article>
 
-      <article class="fcard col-4 reveal d1" data-glow>
+      <article class="fcard reveal d1" data-glow>
         <span class="f-num">02</span>
         <div class="f-ic"><i data-lucide="check-square"></i></div>
-        <h3>Task Management</h3>
-        <p>Kelola tugas, deadline, prioritas, dan status pengerjaan.</p>
-        <div class="task-visual" style="margin-top:auto">
-          <div class="t"><span class="check done"></span>Laporan praktikum</div>
-          <div class="t"><span class="check"></span>Esai Pancasila</div>
-        </div>
+        <h3>Manajemen Tugas</h3>
+        <p>Kelola tugas, tenggat waktu, prioritas, dan status pengerjaan.</p>
       </article>
 
-      <article class="fcard col-4 reveal d1" data-glow>
+      <article class="fcard reveal d1" data-glow>
         <span class="f-num">03</span>
         <div class="f-ic"><i data-lucide="calendar-days"></i></div>
-        <h3>Academic Schedule</h3>
+        <h3>Jadwal Akademik</h3>
         <p>Atur jadwal kuliah, kegiatan akademik, dan agenda pribadi.</p>
-        <div class="cal-visual" style="margin-top:auto">
-          <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
-          <span class="dot">1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span><span>6</span><span>7</span>
-        </div>
       </article>
 
-      <article class="fcard col-4 reveal d2" data-glow>
+      <article class="fcard reveal d2" data-glow>
         <span class="f-num">04</span>
         <div class="f-ic"><i data-lucide="bell-ring"></i></div>
-        <h3>Smart Reminder</h3>
-        <p>Sistem pengingat yang membantu pengguna tidak melewatkan aktivitas penting.</p>
+        <h3>Pengingat Cerdas</h3>
+        <p>Sistem pengingat yang membantu kamu tidak melewatkan aktivitas penting.</p>
       </article>
 
-      <article class="fcard col-4 reveal d2" data-glow>
+      <article class="fcard reveal d2" data-glow>
         <span class="f-num">05</span>
         <div class="f-ic"><i data-lucide="alarm-clock"></i></div>
-        <h3>Full-Screen Alarm</h3>
+        <h3>Alarm Layar Penuh</h3>
         <p>Pengingat aktivitas dengan tampilan penuh seperti alarm.</p>
-        <div class="alarm-visual" style="margin-top:auto">
-          <span class="ring"></span><span class="ring"></span><span class="ring"></span>
-          <span class="time">07:30</span>
-        </div>
       </article>
 
-      <article class="fcard col-4 reveal d2" data-glow>
+      <article class="fcard reveal d2" data-glow>
         <span class="f-num">06</span>
         <div class="f-ic"><i data-lucide="notebook-pen"></i></div>
-        <h3>Notes &amp; Personal Workspace</h3>
+        <h3>Catatan &amp; Ruang Pribadi</h3>
         <p>Simpan catatan, ide, dan informasi penting.</p>
-        <div class="notes-visual" style="margin-top:auto">
-          <div class="note-line w"></div><div class="note-line m"></div><div class="note-line s"></div>
-        </div>
       </article>
 
-      <article class="fcard col-6 reveal" data-glow>
+      <article class="fcard col-8 reveal" data-glow>
         <span class="f-num">07</span>
         <div class="f-ic"><i data-lucide="line-chart"></i></div>
-        <h3>Productivity Insights</h3>
-        <p>Pantau perkembangan aktivitas dan produktivitas.</p>
-        <div class="mini-bars" style="margin-top:auto">
-          <span></span><span></span><span></span><span></span><span></span><span></span>
-        </div>
+        <h3>Wawasan Produktivitas</h3>
+        <p>Pantau perkembangan aktivitas dan produktivitas kamu dari waktu ke waktu.</p>
       </article>
 
-      <article class="fcard col-6 reveal d1" data-glow>
+      <article class="fcard reveal" data-glow>
         <span class="f-num">08</span>
         <div class="f-ic"><i data-lucide="bot"></i></div>
-        <h3>Smart AI Assistant</h3>
+        <h3>Asisten AI Pintar</h3>
         <p>Asisten pintar untuk membantu menjawab pertanyaan, memberikan saran, dan membantu aktivitas mahasiswa.</p>
-        <div class="ai-visual" style="margin-top:auto">
-          <div class="bubble user">Bantu susun jadwal belajar minggu ini.</div>
-          <div class="bubble ai">Tentu, saya susun berdasarkan tugas dan kelasmu.</div>
-        </div>
       </article>
     </div>
   </div>
@@ -850,15 +622,14 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section showcase" id="showcase" aria-labelledby="showcase-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><i data-lucide="monitor-smartphone"></i> Preview</span>
-      <h2 class="section-title" id="showcase-title">Designed Around Your Daily Workflow.</h2>
+      <h2 class="section-title" id="showcase-title">Dirancang untuk Rutinitas Harianmu.</h2>
       <p class="section-desc">Lihat bagaimana Mahasigma membantu setiap bagian dari rutinitas kuliahmu.</p>
     </div>
 
     <!-- Row 1: Dashboard -->
     <div class="showcase-row reveal">
       <div class="showcase-text">
-        <span class="eyebrow">Dashboard</span>
+        <span class="tag-label">Dashboard</span>
         <h3>Dashboard utama yang memberi gambaran hari ini.</h3>
         <p>Buka aplikasi dan langsung lihat ringkasan tugas, jadwal kelas, dan pengingat terdekat dalam satu layar.</p>
         <ul class="showcase-list">
@@ -867,23 +638,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </ul>
       </div>
       <div class="showcase-visual">
-        <div class="glass">
-          <div class="win-top"><span></span><span></span><span></span></div>
-          <div class="win-title">Hari ini <small>Jumat, 27 Nov</small></div>
-          <div class="dash-visual">
-            <div><b>3</b>Tugas aktif</div>
-            <div><b>2</b>Kelas hari ini</div>
-            <div><b>68%</b>Progress minggu ini</div>
-            <div><b>1</b>Deadline besok</div>
-          </div>
+        <div class="shot-placeholder showcase-shot" role="img" aria-label="Screenshot Dashboard">
+          <!-- Ganti dengan: <img src="screenshot-dashboard-besar.png" alt="Dashboard Mahasigma"> -->
+          <div class="shot-inner"><i data-lucide="image-plus"></i><strong>Screenshot Dashboard</strong><small>1080 × 2340 px</small></div>
         </div>
       </div>
     </div>
 
     <!-- Row 2: Task -->
-    <div class="showcase-row reverse reveal" style="margin-top:110px">
+    <div class="showcase-row reverse reveal">
       <div class="showcase-text">
-        <span class="eyebrow">Task Management</span>
+        <span class="tag-label">Manajemen Tugas</span>
         <h3>Tugas tertata dari awal hingga selesai.</h3>
         <p>Kelompokkan tugas berdasarkan status dan prioritas agar tidak ada yang terlewat.</p>
         <ul class="showcase-list">
@@ -892,52 +657,36 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </ul>
       </div>
       <div class="showcase-visual">
-        <div class="glass">
-          <div class="win-top"><span></span><span></span><span></span></div>
-          <div class="win-title">Tugas <small>3 kolom</small></div>
-          <div class="kanban">
-            <div class="col"><h5>Todo</h5>
-              <div class="kcard">Esai Pancasila<small>Besok</small></div>
-              <div class="kcard">Presentasi kelompok<small>Senin</small></div>
-            </div>
-            <div class="col"><h5>Proses</h5>
-              <div class="kcard">Laporan praktikum<small>Kamis</small></div>
-            </div>
-            <div class="col"><h5>Selesai</h5>
-              <div class="kcard">Kuis minggu 2<small>Selesai</small></div>
-            </div>
-          </div>
+        <div class="shot-placeholder showcase-shot" role="img" aria-label="Screenshot Manajemen Tugas">
+          <!-- Ganti dengan: <img src="screenshot-task.png" alt="Manajemen Tugas Mahasigma"> -->
+          <div class="shot-inner"><i data-lucide="image-plus"></i><strong>Screenshot Manajemen Tugas</strong><small>1080 × 2340 px</small></div>
         </div>
       </div>
     </div>
 
     <!-- Row 3: Calendar -->
-    <div class="showcase-row reveal" style="margin-top:110px">
+    <div class="showcase-row reveal">
       <div class="showcase-text">
-        <span class="eyebrow">Kalender Akademik</span>
+        <span class="tag-label">Kalender Akademik</span>
         <h3>Kalender yang menyatukan kuliah dan agenda pribadi.</h3>
         <p>Lihat jadwal kelas, ujian, dan kegiatan pribadi dalam satu tampilan kalender yang rapi.</p>
         <ul class="showcase-list">
-          <li><i data-lucide="check-circle-2"></i> Jadwal kuliah tersusun otomatis per minggu.</li>
+          <li><i data-lucide="check-circle-2"></i> Jadwal kuliah tersusun rapi per minggu.</li>
           <li><i data-lucide="check-circle-2"></i> Agenda pribadi dapat dilihat berdampingan.</li>
         </ul>
       </div>
       <div class="showcase-visual">
-        <div class="glass">
-          <div class="win-top"><span></span><span></span><span></span></div>
-          <div class="win-title">November 2026 <small>Minggu ini</small></div>
-          <div class="cal-big">
-            <div class="hd">Sen</div><div class="hd">Sel</div><div class="hd">Rab</div><div class="hd">Kam</div><div class="hd">Jum</div><div class="hd">Sab</div><div class="hd">Min</div>
-            <div class="d">23<i></i></div><div class="d">24<i></i></div><div class="d">25<i></i></div><div class="d">26<i></i></div><div class="d today">27<i></i></div><div class="d">28<i></i></div><div class="d">29<i></i></div>
-          </div>
+        <div class="shot-placeholder showcase-shot" role="img" aria-label="Screenshot Kalender Akademik">
+          <!-- Ganti dengan: <img src="screenshot-kalender.png" alt="Kalender Akademik Mahasigma"> -->
+          <div class="shot-inner"><i data-lucide="image-plus"></i><strong>Screenshot Kalender Akademik</strong><small>1080 × 2340 px</small></div>
         </div>
       </div>
     </div>
 
     <!-- Row 4: Reminder -->
-    <div class="showcase-row reverse reveal" style="margin-top:110px">
+    <div class="showcase-row reverse reveal">
       <div class="showcase-text">
-        <span class="eyebrow">Smart Reminder</span>
+        <span class="tag-label">Pengingat Cerdas</span>
         <h3>Pengingat yang muncul di waktu yang tepat.</h3>
         <p>Tidak perlu khawatir melewatkan kelas atau tenggat tugas. Mahasigma mengingatkanmu sebelum semuanya terlambat.</p>
         <ul class="showcase-list">
@@ -946,27 +695,17 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </ul>
       </div>
       <div class="showcase-visual">
-        <div class="glass">
-          <div class="win-top"><span></span><span></span><span></span></div>
-          <div class="win-title">Pengingat <small>Aktif</small></div>
-          <div class="remind">
-            <div class="ic"><i data-lucide="book-open"></i></div>
-            <div><b>Kelas Basis Data</b><small>Lab Komputer 2</small></div>
-            <span class="time-tag">10:30</span>
-          </div>
-          <div class="remind">
-            <div class="ic"><i data-lucide="file-text"></i></div>
-            <div><b>Kumpul esai Pancasila</b><small>Tenggat besok</small></div>
-            <span class="time-tag">23:59</span>
-          </div>
+        <div class="shot-placeholder showcase-shot" role="img" aria-label="Screenshot Pengingat Cerdas">
+          <!-- Ganti dengan: <img src="screenshot-reminder.png" alt="Pengingat Cerdas Mahasigma"> -->
+          <div class="shot-inner"><i data-lucide="image-plus"></i><strong>Screenshot Pengingat Cerdas</strong><small>1080 × 2340 px</small></div>
         </div>
       </div>
     </div>
 
     <!-- Row 5: AI -->
-    <div class="showcase-row reveal" style="margin-top:110px">
+    <div class="showcase-row reveal">
       <div class="showcase-text">
-        <span class="eyebrow">AI Assistant</span>
+        <span class="tag-label">Asisten AI</span>
         <h3>Asisten pintar yang memahami konteks kuliahmu.</h3>
         <p>Tanyakan apa saja seputar tugas dan jadwal. Mahasigma memberikan saran yang relevan dengan aktivitasmu.</p>
         <ul class="showcase-list">
@@ -975,13 +714,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </ul>
       </div>
       <div class="showcase-visual">
-        <div class="glass ai-panel">
-          <div class="win-top"><span></span><span></span><span></span></div>
-          <div class="win-title">Mahasigma AI <small>Online</small></div>
-          <div class="bubble user" style="background:#EEF2FF;border:none;align-self:flex-end">Apa tugas yang harus saya prioritaskan?</div>
-          <div class="bubble ai" style="align-self:flex-start">Esai Pancasila paling mendesak (besok 23.59). Mulai dari sana, lalu lanjutkan presentasi kelompok.</div>
-          <div class="typing"><span></span><span></span><span></span></div>
-          <div class="ai-input"><i data-lucide="message-square"></i>Tulis pertanyaanmu...</div>
+        <div class="shot-placeholder showcase-shot" role="img" aria-label="Screenshot Asisten AI">
+          <!-- Ganti dengan: <img src="screenshot-ai.png" alt="Asisten AI Mahasigma"> -->
+          <div class="shot-inner"><i data-lucide="image-plus"></i><strong>Screenshot Asisten AI</strong><small>1080 × 2340 px</small></div>
         </div>
       </div>
     </div>
@@ -992,8 +727,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section why" id="why" aria-labelledby="why-title">
   <div class="container why-layout">
     <div class="reveal">
-      <span class="eyebrow"><i data-lucide="sparkle"></i> Keunggulan</span>
-      <h2 class="section-title" id="why-title">Less Chaos. More Progress.</h2>
+      <h2 class="section-title" id="why-title">Lebih Sedikit Kekacauan. Lebih Banyak Progres.</h2>
       <p class="section-desc" style="margin-bottom:34px">Alih-alih membuka banyak aplikasi terpisah, Mahasigma menyatukan kebutuhan kuliahmu dalam satu alur kerja yang tenang.</p>
       <div class="why-list">
         <div class="why-item reveal">
@@ -1037,7 +771,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><i data-lucide="message-square-quote"></i> Review Pengguna</span>
       <h2 class="section-title" id="reviews-title">Dipercaya untuk Rutinitas Kuliah Harian.</h2>
       <p class="section-desc">Pengalaman dari pengguna Mahasigma dalam mengatur tugas, jadwal, dan pengingat mereka.</p>
     </div>
@@ -1061,8 +794,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
           </div>
         </div>
         <div class="stars" data-stars="5" aria-label="Rating 5 dari 5"></div>
-        <p class="quote">"Jadwal kuliah dan deadline tugas akhirnya bisa dilihat di satu layar. Saya tidak perlu lagi membuka tiga aplikasi berbeda setiap pagi."</p>
-        <span class="r-tag">Task Management</span>
+        <p class="quote">"Jadwal kuliah dan tenggat tugas akhirnya bisa dilihat di satu layar. Saya tidak perlu lagi membuka tiga aplikasi berbeda setiap pagi."</p>
+        <span class="r-tag">Manajemen Tugas</span>
       </article>
 
       <article class="rcard reveal d1" data-rating="5">
@@ -1075,7 +808,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="stars" data-stars="5" aria-label="Rating 5 dari 5"></div>
         <p class="quote">"Fitur alarm layar penuh sangat membantu. Pengingat kelas pagi yang dulu sering terlewat sekarang tidak pernah lagi."</p>
-        <span class="r-tag">Full-Screen Alarm</span>
+        <span class="r-tag">Alarm Layar Penuh</span>
       </article>
 
       <article class="rcard reveal d2" data-rating="4">
@@ -1088,7 +821,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         </div>
         <div class="stars" data-stars="4" aria-label="Rating 4 dari 5"></div>
         <p class="quote">"Tampilan dashboard-nya rapi dan mudah dipahami. Menurut saya tampilan catatan masih bisa dikembangkan lagi, tetapi secara keseluruhan sangat membantu."</p>
-        <span class="r-tag">Smart Dashboard</span>
+        <span class="r-tag">Dashboard Cerdas</span>
       </article>
     </div>
 
@@ -1100,11 +833,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section download" id="download" aria-labelledby="download-title">
   <div class="container">
     <div class="download-card reveal">
-      <span class="eyebrow" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.22)"><i data-lucide="smartphone"></i> Android</span>
-      <h2 id="download-title" style="margin-top:20px">Make Your Student Life Smarter.</h2>
-      <p>Start organizing your academic journey with Mahasigma. Everything you need to stay productive, in one place.</p>
-      <a href="#DOWNLOAD_URL" class="btn btn-light"><i data-lucide="download"></i> Download Mahasigma for Android</a>
-      <div class="download-meta"><i data-lucide="package"></i> Android application · APK download</div>
+      <span class="eyebrow-light"><i data-lucide="smartphone"></i> Android</span>
+      <h2 id="download-title">Jadikan Kehidupan Kuliahmu Lebih Cerdas.</h2>
+      <p>Mulai atur perjalanan akademikmu bersama Mahasigma. Semua yang kamu butuhkan untuk tetap produktif, dalam satu tempat.</p>
+      <a href="#DOWNLOAD_URL" class="btn btn-light"><i data-lucide="download"></i> Unduh Mahasigma untuk Android</a>
+      <div class="download-meta"><i data-lucide="package"></i> Aplikasi Android · Unduh APK</div>
     </div>
   </div>
 </section>
@@ -1113,8 +846,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 <section class="section faq" id="faq" aria-labelledby="faq-title">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow"><i data-lucide="help-circle"></i> FAQ</span>
-      <h2 class="section-title" id="faq-title">Pertanyaan yang sering diajukan.</h2>
+      <h2 class="section-title" id="faq-title">Pertanyaan yang Sering Diajukan.</h2>
       <p class="section-desc">Jawaban singkat untuk hal-hal dasar tentang Mahasigma.</p>
     </div>
 
@@ -1133,11 +865,11 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false" aria-controls="faq-a4" id="faq-b4">Apakah Mahasigma tersedia untuk Android? <span class="faq-icon"><i data-lucide="plus"></i></span></button>
-        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-b4"><div class="faq-a-inner">Ya, Mahasigma tersedia sebagai aplikasi Android dan dapat diunduh melalui tautan APK di bagian download halaman ini.</div></div>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-b4"><div class="faq-a-inner">Ya, Mahasigma tersedia sebagai aplikasi Android dan dapat diunduh melalui tautan APK di bagian unduh halaman ini.</div></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false" aria-controls="faq-a5" id="faq-b5">Bagaimana cara mengunduh dan menginstalnya? <span class="faq-icon"><i data-lucide="plus"></i></span></button>
-        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-b5"><div class="faq-a-inner">Klik tombol download di bagian bawah halaman untuk mengunduh file APK. Setelah selesai, buka file tersebut di perangkat Android Anda dan ikuti petunjuk instalasi. Anda mungkin perlu mengizinkan instalasi dari sumber tidak dikenal.</div></div>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-b5"><div class="faq-a-inner">Klik tombol unduh di bagian bawah halaman untuk mengunduh file APK. Setelah selesai, buka file tersebut di perangkat Android Anda dan ikuti petunjuk instalasi. Anda mungkin perlu mengizinkan instalasi dari sumber tidak dikenal.</div></div>
       </div>
       <div class="faq-item reveal">
         <button class="faq-q" aria-expanded="false" aria-controls="faq-a6" id="faq-b6">Apakah Mahasigma membutuhkan koneksi internet? <span class="faq-icon"><i data-lucide="plus"></i></span></button>
@@ -1173,21 +905,20 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
       <div>
         <h5>Unduh</h5>
         <ul>
-          <li><a href="#DOWNLOAD_URL">Download for Android</a></li>
-          <li><a href="#download">Android application · APK</a></li>
+          <li><a href="#DOWNLOAD_URL">Unduh untuk Android</a></li>
+          <li><a href="#download">Aplikasi Android · APK</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span id="year">2026</span> Mahasigma. Made for a smarter student life.</span>
-      <span>One App. Smarter Student Life.</span>
+      <span>© <span id="year">2026</span> Mahasigma. Dibuat untuk kehidupan mahasiswa yang lebih cerdas.</span>
+      <span>Satu Aplikasi. Kehidupan Mahasiswa Lebih Cerdas.</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  // Lucide icons
   function initIcons() {
     if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
   }
@@ -1195,19 +926,14 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   else initIcons();
   window.addEventListener('load', initIcons);
 
-  // Year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 
-  // Navbar scroll state
   var navbar = document.getElementById('navbar');
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
-  }
+  function onScroll() { navbar.classList.toggle('scrolled', window.scrollY > 20); }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Mobile menu
   var toggle = document.getElementById('menuToggle');
   var mobileMenu = document.getElementById('mobileMenu');
   function setMenu(open) {
@@ -1227,7 +953,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     if (e.key === 'Escape') setMenu(false);
   });
 
-  // Active nav link on scroll
   var sections = ['features', 'why', 'showcase', 'reviews', 'faq'].map(function (id) {
     return document.getElementById(id);
   }).filter(Boolean);
@@ -1243,7 +968,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(function (s) { spy.observe(s); });
 
-  // Scroll reveal
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     var revealObs = new IntersectionObserver(function (entries) {
@@ -1259,7 +983,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     revealEls.forEach(function (el) { el.classList.add('visible'); });
   }
 
-  // Star rendering
   var starPath = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.94 6 6.56.95-4.75 4.63 1.12 6.54L12 17.6l-5.87 3.02 1.12-6.54L2.5 9.45l6.56-.95z" stroke-linejoin="round"/></svg>';
   function starsHtml(n) {
     var out = '';
@@ -1272,7 +995,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     el.innerHTML = starsHtml(parseInt(el.getAttribute('data-stars'), 10));
   });
 
-  // Rating summary: compute average and distribution from review cards
   var cards = document.querySelectorAll('.rcard[data-rating]');
   var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
   var sum = 0;
@@ -1310,7 +1032,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     fillObs.observe(barsEl);
   }
 
-  // FAQ accordion
   document.querySelectorAll('.faq-item').forEach(function (item) {
     var btn = item.querySelector('.faq-q');
     var panel = item.querySelector('.faq-a');
@@ -1329,7 +1050,6 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     });
   });
 
-  // Cursor-follow glow on feature cards
   document.querySelectorAll('[data-glow]').forEach(function (card) {
     card.addEventListener('pointermove', function (e) {
       var r = card.getBoundingClientRect();
@@ -1338,11 +1058,8 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     });
   });
 
-  // Download link placeholder: prevent accidental jump
   document.querySelectorAll('a[href="#DOWNLOAD_URL"]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-    });
+    a.addEventListener('click', function (e) { e.preventDefault(); });
   });
 })();
 </script>
