@@ -41,6 +41,7 @@
   --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px; --space-5: 48px; --space-6: 96px;
   --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2,.7,.2,1);
+  --star: #F59E0B;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -428,6 +429,49 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 .compare-row.good svg { color: #C4B5FD; }
 .compare-row:not(.good) svg { color: rgba(255,255,255,.35); }
 
+/* Reviews */
+.reviews { background: #fff; }
+.rating-summary {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: center;
+  max-width: 760px; margin: 0 auto var(--space-5); padding: 28px 32px; border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #FFFFFF, #F5F3FF); border: 1px solid #E0E7FF; box-shadow: var(--shadow);
+}
+.rating-score { text-align: center; padding-right: 32px; border-right: 1px solid #E0E7FF; }
+.rating-score .num { font-size: 56px; font-weight: 800; color: var(--navy); line-height: 1; letter-spacing: -.03em; }
+.rating-score .out { font-size: 14px; color: var(--text-muted); font-weight: 600; margin-top: 6px; }
+.stars { display: inline-flex; gap: 3px; color: var(--star); }
+.stars svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; }
+.stars.lg svg { width: 22px; height: 22px; }
+.stars .empty { color: #E2E8F0; }
+.stars .empty svg { fill: #E2E8F0; stroke: #E2E8F0; }
+.rating-bars { display: grid; gap: 10px; }
+.rb-row { display: grid; grid-template-columns: 56px 1fr 40px; align-items: center; gap: 12px; font-size: 13px; color: var(--text-soft); font-weight: 600; }
+.rb-row .rb-track { height: 8px; background: #E9ECF6; border-radius: 999px; overflow: hidden; }
+.rb-row .rb-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--accent-violet)); width: 0; transition: width 1.2s var(--ease); }
+.rb-row .rb-pct { text-align: right; color: var(--text-muted); }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rcard {
+  background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 26px;
+  display: flex; flex-direction: column; gap: 16px; transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s, background .35s;
+}
+.rcard:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #C7D2FE; background: #fff; }
+.rcard-head { display: flex; align-items: center; gap: 12px; }
+.r-avatar {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  font-weight: 800; font-size: 15px; color: #fff; background: linear-gradient(135deg, var(--primary), var(--accent-violet));
+}
+.r-avatar.b { background: linear-gradient(135deg, var(--accent-blue), var(--primary-light)); }
+.r-avatar.c { background: linear-gradient(135deg, var(--accent-violet), #EC4899); }
+.r-name { font-weight: 700; color: var(--navy); font-size: 15px; line-height: 1.3; }
+.r-meta { font-size: 12.5px; color: var(--text-muted); font-weight: 600; }
+.rcard .stars { font-size: 0; }
+.rcard p.quote { font-size: 15px; color: var(--text-soft); line-height: 1.65; }
+.rcard .r-tag {
+  align-self: flex-start; font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--accent-soft);
+  padding: 5px 10px; border-radius: 999px; margin-top: auto;
+}
+.review-note { margin-top: 28px; text-align: center; font-size: 13px; color: var(--text-muted); }
+
 /* Download */
 .download { padding: 0; }
 .download-card {
@@ -515,6 +559,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .showcase-row, .why-layout { grid-template-columns: 1fr; gap: 50px; }
   .showcase-row.reverse .showcase-text { order: 0; }
   .why-stack { position: static; }
+  .review-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: span 2; }
 }
@@ -531,6 +576,9 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   .hero-actions .btn { width: 100%; }
   .phone { width: 268px; height: 556px; }
   .phone-glow { width: 320px; height: 320px; }
+  .rating-summary { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+  .rating-score { border-right: none; border-bottom: 1px solid #E0E7FF; padding: 0 0 20px; padding-right: 0; }
+  .review-grid { grid-template-columns: 1fr; }
   .download-card { padding: 60px 24px; border-radius: 24px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-grid > div:first-child { grid-column: auto; }
@@ -562,6 +610,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
         <li><a href="#features" class="nav-link">Fitur</a></li>
         <li><a href="#why" class="nav-link">Keunggulan</a></li>
         <li><a href="#showcase" class="nav-link">Preview</a></li>
+        <li><a href="#reviews" class="nav-link">Review</a></li>
         <li><a href="#faq" class="nav-link">FAQ</a></li>
       </ul>
     </nav>
@@ -578,6 +627,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   <a href="#features">Fitur</a>
   <a href="#why">Keunggulan</a>
   <a href="#showcase">Preview</a>
+  <a href="#reviews">Review</a>
   <a href="#faq">FAQ</a>
   <a href="#download" class="btn btn-primary">Download App</a>
 </div>
@@ -619,7 +669,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
           <div class="app-body">
             <div class="app-top">
               <div class="app-greet">
-                <small>Selamat pagi 👋</small>
+                <small>Selamat pagi</small>
                 <h4>Halo, Rizky</h4>
               </div>
               <div class="avatar">R</div>
@@ -983,6 +1033,69 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   </div>
 </section>
 
+<!-- Reviews -->
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow"><i data-lucide="message-square-quote"></i> Review Pengguna</span>
+      <h2 class="section-title" id="reviews-title">Dipercaya untuk Rutinitas Kuliah Harian.</h2>
+      <p class="section-desc">Pengalaman dari pengguna Mahasigma dalam mengatur tugas, jadwal, dan pengingat mereka.</p>
+    </div>
+
+    <div class="rating-summary reveal" aria-label="Ringkasan rating">
+      <div class="rating-score">
+        <div class="num" id="avgScore">4.8</div>
+        <div class="stars lg" id="avgStars" aria-hidden="true"></div>
+        <div class="out">dari 5 · berdasarkan ulasan</div>
+      </div>
+      <div class="rating-bars" id="ratingBars" role="list"></div>
+    </div>
+
+    <div class="review-grid">
+      <article class="rcard reveal" data-rating="5">
+        <div class="rcard-head">
+          <div class="r-avatar">AD</div>
+          <div>
+            <div class="r-name">Aulia D.</div>
+            <div class="r-meta">Mahasiswi Teknik Informatika</div>
+          </div>
+        </div>
+        <div class="stars" data-stars="5" aria-label="Rating 5 dari 5"></div>
+        <p class="quote">"Jadwal kuliah dan deadline tugas akhirnya bisa dilihat di satu layar. Saya tidak perlu lagi membuka tiga aplikasi berbeda setiap pagi."</p>
+        <span class="r-tag">Task Management</span>
+      </article>
+
+      <article class="rcard reveal d1" data-rating="5">
+        <div class="rcard-head">
+          <div class="r-avatar b">FR</div>
+          <div>
+            <div class="r-name">Farhan R.</div>
+            <div class="r-meta">Mahasiswa Manajemen</div>
+          </div>
+        </div>
+        <div class="stars" data-stars="5" aria-label="Rating 5 dari 5"></div>
+        <p class="quote">"Fitur alarm layar penuh sangat membantu. Pengingat kelas pagi yang dulu sering terlewat sekarang tidak pernah lagi."</p>
+        <span class="r-tag">Full-Screen Alarm</span>
+      </article>
+
+      <article class="rcard reveal d2" data-rating="4">
+        <div class="rcard-head">
+          <div class="r-avatar c">NS</div>
+          <div>
+            <div class="r-name">Nadia S.</div>
+            <div class="r-meta">Mahasiswi Kedokteran</div>
+          </div>
+        </div>
+        <div class="stars" data-stars="4" aria-label="Rating 4 dari 5"></div>
+        <p class="quote">"Tampilan dashboard-nya rapi dan mudah dipahami. Menurut saya tampilan catatan masih bisa dikembangkan lagi, tetapi secara keseluruhan sangat membantu."</p>
+        <span class="r-tag">Smart Dashboard</span>
+      </article>
+    </div>
+
+    <p class="review-note">Ulasan di atas adalah contoh tampilan (placeholder). Ganti dengan testimoni pengguna asli sebelum dipublikasikan.</p>
+  </div>
+</section>
+
 <!-- Download -->
 <section class="section download" id="download" aria-labelledby="download-title">
   <div class="container">
@@ -1053,6 +1166,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
           <li><a href="#features">Fitur</a></li>
           <li><a href="#why">Keunggulan</a></li>
           <li><a href="#showcase">Preview</a></li>
+          <li><a href="#reviews">Review</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -1114,7 +1228,7 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
   });
 
   // Active nav link on scroll
-  var sections = ['features', 'why', 'showcase', 'faq'].map(function (id) {
+  var sections = ['features', 'why', 'showcase', 'reviews', 'faq'].map(function (id) {
     return document.getElementById(id);
   }).filter(Boolean);
   var navLinks = document.querySelectorAll('.nav-links a');
@@ -1143,6 +1257,57 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
     revealEls.forEach(function (el) { revealObs.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('visible'); });
+  }
+
+  // Star rendering
+  var starPath = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.94 6 6.56.95-4.75 4.63 1.12 6.54L12 17.6l-5.87 3.02 1.12-6.54L2.5 9.45l6.56-.95z" stroke-linejoin="round"/></svg>';
+  function starsHtml(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      out += i <= n ? starPath : '<span class="empty">' + starPath + '</span>';
+    }
+    return out;
+  }
+  document.querySelectorAll('[data-stars]').forEach(function (el) {
+    el.innerHTML = starsHtml(parseInt(el.getAttribute('data-stars'), 10));
+  });
+
+  // Rating summary: compute average and distribution from review cards
+  var cards = document.querySelectorAll('.rcard[data-rating]');
+  var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  var sum = 0;
+  cards.forEach(function (c) {
+    var r = parseInt(c.getAttribute('data-rating'), 10);
+    counts[r] = (counts[r] || 0) + 1;
+    sum += r;
+  });
+  var avg = cards.length ? sum / cards.length : 0;
+  var avgEl = document.getElementById('avgScore');
+  if (avgEl) avgEl.textContent = avg.toFixed(1);
+  var avgStars = document.getElementById('avgStars');
+  if (avgStars) avgStars.innerHTML = starsHtml(Math.round(avg));
+
+  var barsEl = document.getElementById('ratingBars');
+  if (barsEl) {
+    var html = '';
+    for (var s = 5; s >= 1; s--) {
+      var pct = cards.length ? Math.round((counts[s] / cards.length) * 100) : 0;
+      html += '<div class="rb-row" role="listitem"><span>' + s + ' bintang</span>' +
+              '<span class="rb-track"><span class="rb-fill" data-w="' + pct + '"></span></span>' +
+              '<span class="rb-pct">' + pct + '%</span></div>';
+    }
+    barsEl.innerHTML = html;
+    var fillObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          barsEl.querySelectorAll('.rb-fill').forEach(function (f) {
+            f.style.width = f.getAttribute('data-w') + '%';
+          });
+          fillObs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    fillObs.observe(barsEl);
   }
 
   // FAQ accordion
