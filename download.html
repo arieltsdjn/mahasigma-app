@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Unduh Mahasigma — Android</title>
+    <meta
+      name="description"
+      content="Unduh Mahasigma untuk Android dan mulai atur kuliahmu dengan lebih terorganisasi"
+    />
+    <meta name="theme-color" content="#06142b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563eb'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>M</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <style>
+      /* Bagian bawah: persyaratan (kiri) dan kartu unduh (kanan) dalam satu frame */
+      .combo-sec {
+        min-height: min(100vh, 820px);
+        display: flex;
+        align-items: center;
+        padding: clamp(40px, 5vh, 56px) 0;
+      }
+      .combo-sec .wrap {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+      .combo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: clamp(20px, 3vw, 40px);
+        align-items: start;
+      }
+      .combo > div:first-child {
+        position: relative;
+      }
+      .req-title {
+        position: absolute;
+        left: 0;
+        bottom: calc(100% + 16px);
+        margin: 0;
+        font-size: clamp(24px, 2.6vw, 30px);
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .req-col {
+        display: grid;
+        gap: 12px;
+      }
+      .req-col .glass {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 18px 20px;
+      }
+      .req-col .glass .ic {
+        margin: 0;
+        flex-shrink: 0;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+      }
+      .req-col .glass h3 {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .req-col .glass p {
+        font-size: 14px;
+        color: var(--soft);
+        line-height: 1.5;
+      }
+      .combo .cta-box {
+        text-align: left;
+        padding: clamp(26px, 3vw, 36px);
+      }
+      .combo .cta-box h2 {
+        font-size: clamp(24px, 2.8vw, 32px);
+        margin-bottom: 12px;
+      }
+      .combo .cta-box p {
+        margin-bottom: 22px;
+      }
+      @media (max-width: 900px) {
+        .combo {
+          grid-template-columns: 1fr;
+        }
+        .combo .cta-box {
+          text-align: center;
+        }
+        .req-title {
+          position: static;
+          margin: 0 0 16px;
+          white-space: normal;
+        }
+        .combo > div:first-child {
+          padding-top: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .dl-hero h1 {
+          font-size: clamp(32px, 9vw, 42px) !important;
+        }
+        .dl-hero .lead {
+          font-size: 15px;
+        }
+        .combo-sec {
+          min-height: auto;
+          padding: 36px 0;
+        }
+        .req-col .glass {
+          padding: 14px 16px;
+          gap: 12px;
+        }
+        .req-col .glass .ic {
+          width: 36px;
+          height: 36px;
+        }
+        .combo .cta-box h2 {
+          font-size: clamp(24px, 7vw, 30px);
+        }
+        .dl-btn {
+          padding: 15px 20px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Ganti dengan URL APK asli sebelum dipublikasikan -->
+    <script>
+      window.APK_URL = "https://example.com/mahasigma.apk";
+    </script>
+
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a href="index.html" class="logo" aria-label="Mahasigma beranda">
+          <span class="logo-mark"><i data-lucide="sparkles"></i></span>Mahasigma
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="links">
+            <li><a href="index.html#fitur">Fitur</a></li>
+            <li><a href="index.html#keunggulan">Keunggulan</a></li>
+            <li><a href="index.html#preview">Preview</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="download.html" class="active">Unduh</a></li>
+          </ul>
+        </nav>
+        <div class="nav-right">
+          <a href="download.html" class="btn btn-blue nav-cta"
+            >Unduh Aplikasi</a
+          >
+          <button
+            class="burger"
+            id="burger"
+            aria-label="Buka menu"
+            aria-expanded="false"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mmenu" id="mmenu">
+      <a href="index.html#fitur">Fitur</a>
+      <a href="index.html#keunggulan">Keunggulan</a>
+      <a href="index.html#preview">Preview</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="download.html">Unduh</a>
+      <a href="download.html" class="btn btn-blue">Unduh Aplikasi</a>
+    </div>
+
+    <main>
+      <section class="dl-hero">
+        <div class="wrap dl-grid">
+          <div class="rv">
+            <span class="eyebrow">Unduh</span>
+            <h1 style="font-size: clamp(40px, 6vw, 72px); margin-bottom: 20px">
+              Mulai atur kuliahmu <span class="accent">hari ini</span>
+            </h1>
+            <p class="lead">
+              Pasang Mahasigma di perangkat Android-mu dan nikmati semua fitur
+              produktivitas dalam satu aplikasi
+            </p>
+            <div class="meta" style="max-width: 460px; margin-inline: auto">
+              <div><small>Platform</small><strong>Android</strong></div>
+              <div><small>Format</small><strong>APK</strong></div>
+              <div><small>Biaya</small><strong>Akan diumumkan</strong></div>
+              <div><small>Bahasa</small><strong>Bahasa Indonesia</strong></div>
+            </div>
+          </div>
+
+          <div class="dl-card rv d2">
+            <div class="dl-badge"><i data-lucide="smartphone"></i></div>
+            <h2>Mahasigma untuk Android</h2>
+            <p>
+              Unduh file APK dan instal langsung di perangkatmu. Tidak perlu
+              akun untuk mulai mencoba
+            </p>
+            <div class="hero-actions" style="margin-top: 28px">
+              <a
+                href="https://example.com/mahasigma.apk"
+                class="btn btn-blue dl-btn apk-link"
+                download
+              >
+                <i data-lucide="download"></i> Unduh APK
+              </a>
+            </div>
+            <p class="note">
+              <i data-lucide="info"></i> Versi terbaru akan selalu tersedia di
+              halaman ini
+            </p>
+            <div class="dl-note-box">
+              <i data-lucide="triangle-alert"></i>
+              <span
+                >Saat memasang APK, izinkan instalasi dari sumber tidak dikenal
+                di pengaturan perangkatmu</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="eyebrow">Cara Pasang</span>
+            <h2>Tiga langkah <span class="accent">dan selesai</span></h2>
+          </div>
+          <div class="steps" style="max-width: 720px; margin-inline: auto">
+            <div class="step rv">
+              <span class="num">1</span>
+              <div>
+                <h4>Unduh file APK</h4>
+                <p>
+                  Tekan tombol unduh di atas. File akan tersimpan di folder
+                  Unduhan
+                </p>
+              </div>
+            </div>
+            <div class="step rv d1">
+              <span class="num">2</span>
+              <div>
+                <h4>Izinkan instalasi</h4>
+                <p>
+                  Jika diminta, aktifkan izin instal dari sumber ini di
+                  pengaturan Android
+                </p>
+              </div>
+            </div>
+            <div class="step rv d2">
+              <span class="num">3</span>
+              <div>
+                <h4>Buka dan masuk</h4>
+                <p>
+                  Ketuk file APK, pilih Instal, lalu buka Mahasigma dan mulai
+                  atur harimu
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="combo-sec">
+        <div class="wrap combo">
+          <div class="rv">
+            <h2 class="req-title">
+              Pastikan <span class="accent">perangkatmu siap</span>
+            </h2>
+            <div class="req-col">
+              <div class="glass rv">
+                <div class="ic"><i data-lucide="smartphone"></i></div>
+                <div>
+                  <h3>Android</h3>
+                  <p>
+                    Perangkat dengan sistem operasi Android yang masih didukung
+                  </p>
+                </div>
+              </div>
+              <div class="glass rv d1">
+                <div class="ic"><i data-lucide="hard-drive"></i></div>
+                <div>
+                  <h3>Ruang penyimpanan</h3>
+                  <p>
+                    Sisakan ruang kosong yang cukup untuk file instalasi dan
+                    data aplikasi
+                  </p>
+                </div>
+              </div>
+              <div class="glass rv d2">
+                <div class="ic"><i data-lucide="wifi"></i></div>
+                <div>
+                  <h3>Koneksi internet</h3>
+                  <p>
+                    Dibutuhkan saat pertama kali mengunduh dan untuk fitur yang
+                    memerlukan sinkronisasi
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-box rv d2">
+            <h2>Siap untuk semester yang lebih rapi?</h2>
+            <p>
+              Satu aplikasi untuk tugas, jadwal, catatan, dan pengingat, plus
+              asisten AI yang membantu harimu
+            </p>
+            <a
+              href="https://example.com/mahasigma.apk"
+              class="btn btn-white dl-btn apk-link"
+              style="width: auto"
+              download
+              ><i data-lucide="download"></i> Unduh Mahasigma</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="f-grid">
+          <div>
+            <a href="index.html" class="logo"
+              ><span class="logo-mark"><i data-lucide="sparkles"></i></span
+              >Mahasigma</a
+            >
+            <p>
+              Aplikasi produktivitas dan asisten AI untuk membantu mahasiswa
+              mengelola kehidupan kuliah dengan lebih terorganisasi
+            </p>
+          </div>
+          <div>
+            <h5>Navigasi</h5>
+            <ul>
+              <li><a href="index.html#fitur">Fitur</a></li>
+              <li><a href="index.html#keunggulan">Keunggulan</a></li>
+              <li><a href="index.html#preview">Preview</a></li>
+              <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Unduh</h5>
+            <ul>
+              <li><a href="download.html">Android · APK</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-bottom">
+          <span
+            >© <span id="yr">2026</span> Mahasigma. Semua hak dilindungi</span
+          >
+          <span>Satu Aplikasi, Kehidupan Mahasiswa Lebih Cerdas</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        function icons() {
+          if (window.lucide) lucide.createIcons();
+        }
+        icons();
+        window.addEventListener("load", icons);
+        document.getElementById("yr").textContent = new Date().getFullYear();
+
+        var nav = document.getElementById("nav");
+        var onScroll = function () {
+          nav.classList.toggle("scrolled", window.scrollY > 20);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        var burger = document.getElementById("burger"),
+          mm = document.getElementById("mmenu");
+        function setMenu(open) {
+          mm.classList.toggle("open", open);
+          burger.setAttribute("aria-expanded", String(open));
+          burger.innerHTML =
+            '<i data-lucide="' + (open ? "x" : "menu") + '"></i>';
+          icons();
+        }
+        burger.addEventListener("click", function () {
+          setMenu(!mm.classList.contains("open"));
+        });
+        mm.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            setMenu(false);
+          });
+        });
+
+        // Pasang URL APK dari satu tempat
+        document.querySelectorAll(".apk-link").forEach(function (a) {
+          a.href = window.APK_URL;
+        });
+
+        var rv = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                rv.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        document.querySelectorAll(".rv").forEach(function (el) {
+          rv.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

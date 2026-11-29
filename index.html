@@ -1,0 +1,2378 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Mahasigma — Kehidupan Kuliah Lebih Terorganisasi</title>
+    <meta
+      name="description"
+      content="Mahasigma adalah aplikasi produktivitas dan asisten AI untuk mahasiswa. Kelola tugas, jadwal, catatan, dan pengingat dalam satu aplikasi"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Mahasigma — Kehidupan Kuliah Lebih Terorganisasi"
+    />
+    <meta
+      property="og:description"
+      content="Tugas, jadwal, catatan, dan pengingat kuliahmu dalam satu aplikasi"
+    />
+    <meta name="theme-color" content="#06142b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563eb'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>M</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"
+      defer
+    ></script>
+    <style>
+      .demo {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: clamp(24px, 4vw, 36px);
+      }
+      .demo-form {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .demo-form input {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        font-size: 15px;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--glass-b);
+        border-radius: 12px;
+        padding: 0 16px;
+        min-height: 50px;
+      }
+      .demo-form input::placeholder {
+        color: var(--muted);
+      }
+      .demo-form input:focus {
+        outline: none;
+        border-color: var(--blue-l);
+      }
+      .demo-progress {
+        margin-bottom: 20px;
+      }
+      .demo-bar {
+        height: 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .demo-bar span {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--blue-l);
+        border-radius: 8px;
+        transition: width 0.4s var(--ease);
+      }
+      .demo-progress small {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .demo-list {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+      .demo-list li {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--glass-b);
+        transition: opacity 0.3s;
+      }
+      .demo-list li.done {
+        opacity: 0.6;
+      }
+      .demo-check {
+        width: 24px;
+        height: 24px;
+        border-radius: 8px;
+        border: 1.5px solid var(--blue-l);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: #fff;
+      }
+      .demo-list li.done .demo-check {
+        background: var(--blue);
+      }
+      .demo-check svg {
+        width: 14px;
+        height: 14px;
+      }
+      .demo-text {
+        flex: 1;
+        font-size: 15px;
+        color: #e2ecff;
+      }
+      .demo-list li.done .demo-text {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .demo-del {
+        color: var(--muted);
+        font-size: 13px;
+        padding: 6px 8px;
+        border-radius: 8px;
+      }
+      .demo-del:hover {
+        color: #f87171;
+        background: rgba(248, 113, 113, 0.08);
+      }
+      .demo-empty {
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 14px;
+      }
+      @media (max-width: 600px) {
+        .demo-form {
+          flex-direction: column;
+        }
+        .demo-form .btn {
+          width: 100%;
+        }
+      }
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border: 1px solid var(--glass-b);
+        border-radius: 24px;
+        background: var(--glass);
+        overflow: hidden;
+      }
+      .stat {
+        padding: 34px 22px;
+        text-align: center;
+        border-right: 1px solid var(--glass-b);
+      }
+      .stat:last-child {
+        border-right: none;
+      }
+      .stat strong {
+        display: block;
+        font-size: clamp(30px, 4vw, 44px);
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .timer {
+        max-width: 720px;
+        margin: 24px auto 0;
+        padding: clamp(24px, 4vw, 36px);
+        text-align: center;
+      }
+      .timer-time {
+        font-size: clamp(44px, 8vw, 64px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #fff;
+        font-variant-numeric: tabular-nums;
+      }
+      .timer-label {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .timer-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .timer-actions .btn {
+        min-height: 46px;
+        padding: 12px 22px;
+      }
+      .rating-summary {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 32px;
+        align-items: center;
+        max-width: 700px;
+        margin: 0 auto 18px;
+        padding: 16px 26px;
+        border-radius: 24px;
+        background: var(--glass);
+        border: 1px solid var(--glass-b);
+      }
+      .rating-score {
+        text-align: center;
+        padding-right: 32px;
+        border-right: 1px solid var(--glass-b);
+      }
+      .rating-score .num {
+        font-size: 44px;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .rating-score .out {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-top: 6px;
+      }
+      .stars {
+        display: inline-flex;
+        gap: 3px;
+        color: #f59e0b;
+      }
+      .stars svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+        stroke: currentColor;
+      }
+      .stars.lg svg {
+        width: 22px;
+        height: 22px;
+      }
+      .stars .empty {
+        color: rgba(147, 197, 253, 0.25);
+      }
+      .stars .empty svg {
+        fill: rgba(147, 197, 253, 0.25);
+        stroke: rgba(147, 197, 253, 0.25);
+      }
+      .rating-bars {
+        display: grid;
+        gap: 6px;
+      }
+      .rb-row {
+        display: grid;
+        grid-template-columns: 70px 1fr 40px;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--soft);
+        font-weight: 600;
+      }
+      .rb-track {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .rb-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--blue);
+        width: 0;
+        transition: width 1.2s var(--ease);
+      }
+      .rb-pct {
+        text-align: right;
+        color: var(--muted);
+      }
+      .review-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .rcard {
+        background: var(--glass);
+        border: 1px solid var(--glass-b);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition:
+          transform 0.35s var(--ease),
+          border-color 0.35s,
+          background 0.35s;
+      }
+      .rcard:hover {
+        transform: translateY(-5px);
+        border-color: var(--blue-l);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .rcard-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .r-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        font-weight: 800;
+        font-size: 15px;
+        color: #fff;
+        background: var(--blue);
+      }
+      .r-avatar.b {
+        background: #0ea5e9;
+      }
+      .r-avatar.c {
+        background: #1e40af;
+      }
+      .r-name {
+        font-weight: 700;
+        color: #fff;
+        font-size: 15px;
+        line-height: 1.3;
+      }
+      .r-meta {
+        font-size: 12.5px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .rcard p.quote {
+        font-size: 13px;
+        color: var(--soft);
+        line-height: 1.55;
+      }
+      .r-tag {
+        align-self: flex-start;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--blue-soft);
+        background: rgba(37, 99, 235, 0.18);
+        padding: 5px 10px;
+        border-radius: 999px;
+        margin-top: auto;
+      }
+      @media (max-width: 1024px) {
+        .stats-strip {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat:nth-child(2) {
+          border-right: none;
+        }
+        .stat:nth-child(-n + 2) {
+          border-bottom: 1px solid var(--glass-b);
+        }
+      }
+      @media (max-width: 900px) {
+        .review-grid {
+          grid-template-columns: 1fr;
+        }
+        .rating-summary {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 20px;
+        }
+        .rating-score {
+          border-right: none;
+          border-bottom: 1px solid var(--glass-b);
+          padding: 0 0 20px;
+        }
+      }
+      @media (max-width: 600px) {
+        .stats-strip {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat {
+          padding: 24px 14px;
+        }
+      }
+      /* Navbar lebih ringkas, tanpa garis */
+      .hero {
+        padding-top: 122px;
+      }
+
+      /* Galeri screenshot horizontal */
+      .shots {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 8px max(24px, calc((100vw - 1160px) / 2 + 24px)) 20px;
+        scroll-padding-inline: max(24px, calc((100vw - 1160px) / 2 + 24px));
+        scrollbar-width: thin;
+        scrollbar-color: var(--blue) transparent;
+        -webkit-overflow-scrolling: touch;
+      }
+      .shot {
+        flex: 0 0 clamp(170px, 17vw, 215px);
+        aspect-ratio: 9/18;
+        border-radius: 26px;
+        overflow: hidden;
+        background: #0d2347;
+        border: 1px solid var(--glass-b);
+        scroll-snap-align: start;
+        margin: 0;
+        position: relative;
+      }
+      .shot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      /* Bagian masalah: ringkas dan interaktif */
+      .s-problem {
+        padding: clamp(28px, 4vw, 48px) 0;
+      }
+      .s-problem {
+        display: flex;
+        flex-direction: column;
+      }
+      .s-problem > .wrap:first-child {
+        order: 2;
+      }
+      .s-problem > .wrap:last-child {
+        order: 1;
+      }
+      .s-problem .problem-grid {
+        display: none;
+      }
+      .s-problem .sec-head {
+        margin: 0 auto 18px;
+      }
+      .s-problem h2 {
+        font-size: clamp(22px, 2.6vw, 30px);
+      }
+      .s-problem .sec-head .lead {
+        font-size: 14px;
+        margin-top: 8px;
+      }
+      .pl-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+      .pl-tabs {
+        display: grid;
+        gap: 10px;
+      }
+      .pl-tab {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        text-align: left;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--glass-b);
+        background: var(--glass);
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          transform 0.3s var(--ease);
+      }
+      .pl-tab:hover {
+        transform: translateX(4px);
+      }
+      .pl-tab svg {
+        width: 20px;
+        height: 20px;
+        color: var(--blue-soft);
+        flex-shrink: 0;
+      }
+      .pl-tab b {
+        display: block;
+        font-size: 15px;
+        color: #fff;
+        line-height: 1.3;
+      }
+      .pl-tab small {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .pl-tab.active {
+        border-color: var(--blue-l);
+        background: rgba(37, 99, 235, 0.18);
+      }
+      .pl-panel {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .pl-visual {
+        flex: 1;
+        min-height: 170px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed var(--glass-b);
+        padding: 16px;
+        transition: opacity 0.35s;
+      }
+      .pl-visual.fade {
+        opacity: 0;
+      }
+      .app-chip {
+        padding: 9px 14px;
+        border-radius: 10px;
+        background: #12305c;
+        color: #dbe7ff;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid rgba(147, 197, 253, 0.18);
+        animation: pop 0.5s var(--ease) both;
+      }
+      .app-chip:nth-child(2) {
+        transform: rotate(-4deg);
+      }
+      .app-chip:nth-child(3) {
+        transform: rotate(3deg);
+      }
+      .app-chip:nth-child(4) {
+        transform: rotate(-2deg);
+      }
+      .app-chip:nth-child(5) {
+        transform: rotate(4deg);
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .week {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        width: 100%;
+      }
+      .day {
+        padding: 12px 6px;
+        border-radius: 12px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .day b {
+        display: block;
+        font-size: 14px;
+        color: #fff;
+        margin-top: 4px;
+      }
+      .day.miss {
+        border: 1px dashed #f87171;
+        color: #fca5a5;
+      }
+      .energy {
+        width: 100%;
+      }
+      .energy-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--soft);
+        margin-bottom: 8px;
+      }
+      .energy-track {
+        height: 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .energy-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 16px;
+        background: var(--blue-l);
+        transition: width 1.2s var(--ease);
+      }
+      .pl-solve {
+        font-size: 14px;
+        color: #dbe7ff;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        min-height: 44px;
+      }
+      .pl-solve::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--blue);
+        margin-top: 7px;
+        flex-shrink: 0;
+      }
+      .s-stats .stat {
+        padding: 20px 16px;
+      }
+      .s-stats .stat strong {
+        font-size: clamp(26px, 3vw, 36px);
+      }
+      @media (max-width: 900px) {
+        .pl-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Bagian fitur: lebih padat, dengan ikon */
+      .bento {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .bc {
+        grid-column: span 1;
+        padding: 18px;
+      }
+      .bc.w {
+        grid-column: span 2;
+      }
+      .bc.full {
+        grid-column: span 4;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+      .bc.full .tag {
+        margin-bottom: 0;
+      }
+      .bc h3 {
+        font-size: 17px;
+        margin-bottom: 6px;
+      }
+      .bc p {
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .bc ul {
+        margin-top: 10px;
+        gap: 6px;
+      }
+      .bc li {
+        font-size: 13px;
+      }
+      .bc .tag {
+        margin-bottom: 10px;
+      }
+      .fi {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: rgba(37, 99, 235, 0.2);
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        margin-bottom: 12px;
+        flex-shrink: 0;
+        transition:
+          transform 0.4s var(--ease),
+          background 0.3s;
+      }
+      .fi svg {
+        width: 18px;
+        height: 18px;
+        color: var(--blue-soft);
+      }
+      .bc:hover .fi {
+        transform: rotate(-8deg) scale(1.08);
+        background: var(--blue);
+      }
+      .bc:hover .fi svg {
+        color: #fff;
+      }
+      .bc.full .fi {
+        margin-bottom: 0;
+      }
+      @media (max-width: 900px) {
+        .bento {
+          grid-template-columns: 1fr 1fr;
+        }
+        .bc,
+        .bc.w,
+        .bc.full {
+          grid-column: span 1;
+        }
+        .bc.w,
+        .bc.full {
+          grid-column: span 2;
+        }
+      }
+      @media (max-width: 600px) {
+        .bento {
+          grid-template-columns: 1fr;
+        }
+        .bc,
+        .bc.w,
+        .bc.full {
+          grid-column: span 1;
+        }
+        .bc.full {
+          display: block;
+        }
+      }
+
+      /* Bagian coba langsung disembunyikan */
+      #coba {
+        display: none;
+      }
+
+      /* Pita solid di belakang navbar */
+
+      /* Setiap section punya tampilan sendiri */
+      .s-problem {
+        background: #0a1f3d;
+      }
+      .s-problem .problem-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .s-problem .glass {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 24px 28px;
+      }
+      .s-problem .ic {
+        margin: 0;
+        flex-shrink: 0;
+      }
+      .s-preview {
+        background: #081a33;
+      }
+      .s-why {
+        background: #06142b;
+      }
+      .s-stats {
+        background: var(--blue);
+        padding: 0;
+      }
+      .s-stats .stats-strip {
+        background: transparent;
+        border: none;
+        border-radius: 0;
+      }
+      .s-stats .stat {
+        border-right-color: rgba(255, 255, 255, 0.22);
+      }
+      .s-stats .stat strong {
+        color: #fff;
+      }
+      .s-stats .stat span {
+        color: rgba(255, 255, 255, 0.85);
+      }
+      .s-demo {
+        background: #0c2650;
+        padding: clamp(72px, 9vw, 110px) 0;
+      }
+      .s-demo .wrap {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .s-demo .demo,
+      .s-demo .timer {
+        max-width: none;
+        margin: 0;
+      }
+      .s-demo .timer {
+        padding: clamp(28px, 3vw, 40px);
+      }
+      .s-gallery {
+        background: #06142b;
+        padding: clamp(40px, 6vw, 72px) 0;
+      }
+      .s-gallery .sec-head {
+        margin-bottom: clamp(18px, 2.5vw, 28px);
+      }
+      .shot {
+        transition:
+          transform 0.45s var(--ease),
+          border-color 0.3s,
+          box-shadow 0.45s;
+      }
+      .shot img {
+        transition: transform 0.6s var(--ease);
+      }
+      .shot:hover {
+        transform: translateY(-6px);
+        border-color: var(--blue-l);
+        box-shadow: 0 24px 50px -20px rgba(37, 99, 235, 0.55);
+      }
+      .shot:hover img {
+        transform: scale(1.04);
+      }
+      .shots.dragging {
+        cursor: grabbing;
+        scroll-snap-type: none;
+      }
+      .shots.dragging .shot {
+        pointer-events: none;
+      }
+      .shots {
+        cursor: grab;
+      }
+      .shot.rv {
+        transform: translateY(24px) scale(0.96);
+      }
+      .shot.rv.in {
+        transform: none;
+      }
+      .shot.rv.in:hover {
+        transform: translateY(-6px);
+      }
+      .s-gallery h2 .ttl-ic {
+        display: inline-block;
+        width: 0.8em;
+        height: 0.8em;
+        color: var(--blue-l);
+        vertical-align: 0.02em;
+        margin-left: 0.3em;
+        position: static;
+        transform: none;
+      }
+      .s-reviews {
+        background: #0a1f3d;
+      }
+      .s-faq {
+        background: #081a33;
+      }
+      .s-faq .faq-wrap {
+        max-width: 900px;
+      }
+      @media (max-width: 900px) {
+        .s-demo .wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .s-reviews {
+        padding: clamp(20px, 2.6vw, 36px) 0 clamp(40px, 5vw, 64px);
+      }
+      /* Bintang kuning berputar mengelilingi judul */
+      .orbit-title {
+        position: relative;
+        display: inline-block;
+        padding: 0 26px;
+      }
+      .s-reviews {
+        overflow: hidden;
+      }
+      .orbit-title {
+        line-height: 1.2;
+      }
+      .orbit {
+        position: absolute;
+        left: -14px;
+        right: -14px;
+        top: -6px;
+        bottom: -6px;
+        pointer-events: none;
+      }
+      .os {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 16px;
+        height: 16px;
+        offset-path: ellipse(calc(50% + 8px) calc(50% + 6px) at 50% 50%);
+        offset-anchor: center;
+        animation: orbit-move 5s linear infinite;
+      }
+      @keyframes orbit-move {
+        from {
+          offset-distance: 0%;
+        }
+        to {
+          offset-distance: 100%;
+        }
+      }
+      .os svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: #facc15;
+        filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+        animation: star-glow 1.2s ease-in-out infinite;
+      }
+      @keyframes star-glow {
+        0%,
+        100% {
+          transform: scale(0.8);
+          opacity: 0.55;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+      }
+      .cta-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 18px;
+      }
+      .cta-tag svg {
+        width: 16px;
+        height: 16px;
+      }
+      .cta-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .cta-meta svg {
+        width: 16px;
+        height: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a href="index.html" class="logo" aria-label="Mahasigma beranda">
+          <span class="logo-mark"><i data-lucide="sparkles"></i></span>Mahasigma
+        </a>
+        <nav aria-label="Navigasi utama">
+          <ul class="links">
+            <li><a href="#fitur">Fitur</a></li>
+            <li><a href="#keunggulan">Keunggulan</a></li>
+            <li><a href="#preview">Preview</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="download.html">Unduh</a></li>
+          </ul>
+        </nav>
+        <div class="nav-right">
+          <a href="download.html" class="btn btn-blue nav-cta"
+            >Unduh Aplikasi</a
+          >
+          <button
+            class="burger"
+            id="burger"
+            aria-label="Buka menu"
+            aria-expanded="false"
+          >
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="mmenu" id="mmenu">
+      <a href="#fitur">Fitur</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#preview">Preview</a>
+      <a href="#faq">FAQ</a>
+      <a href="download.html">Unduh</a>
+      <a href="download.html" class="btn btn-blue">Unduh Aplikasi</a>
+    </div>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div class="rv">
+            <h1>
+              Kuliahmu, <span class="accent">terorganisasi</span> dalam satu
+              aplikasi
+            </h1>
+            <p class="lead">
+              Mahasigma menyatukan tugas, jadwal kuliah, catatan, dan pengingat,
+              ditambah asisten AI yang membantu merencanakan harimu
+            </p>
+            <div class="hero-actions">
+              <a href="download.html" class="btn btn-blue"
+                ><i data-lucide="download"></i> Unduh untuk Android</a
+              >
+              <a href="#fitur" class="btn btn-outline"
+                ><i data-lucide="arrow-down"></i> Jelajahi Fitur</a
+              >
+            </div>
+            <div class="hero-stats">
+              <div><strong>8</strong>Fitur inti</div>
+              <div><strong>1</strong>Aplikasi terpadu</div>
+              <div><strong>24/7</strong>Pengingat aktif</div>
+            </div>
+          </div>
+
+          <div class="stage rv d2">
+            <div class="chip chip-a">
+              <i data-lucide="bell-ring"></i>
+              <div>Pengingat Tugas<small>Dalam 30 menit</small></div>
+            </div>
+            <div class="chip chip-b">
+              <i data-lucide="trending-up"></i>
+              <div>Progres Minggu Ini<small>Terus bertambah</small></div>
+            </div>
+            <div
+              class="phone"
+              role="img"
+              aria-label="Tampilan dashboard Mahasigma"
+            >
+              <div class="screen">
+                <div class="s-top"><span>Sen, 30 Nov</span><span>🔔</span></div>
+                <div class="s-h">Halo, Mahasiswa 👋</div>
+                <div class="s-card s-blue">
+                  <small>Berikutnya</small>
+                  <p>Kuliah Algoritma · 09:00</p>
+                </div>
+                <div class="s-card">
+                  <small>Tugas mendesak</small>
+                  <p>Laporan Praktikum Kimia</p>
+                  <div class="s-bar"><span style="width: 65%"></span></div>
+                </div>
+                <div class="s-card">
+                  <small>Progres minggu ini</small>
+                  <p>12 dari 18 tugas selesai</p>
+                  <div class="s-bar"><span style="width: 68%"></span></div>
+                </div>
+                <div class="s-card">
+                  <small>Catatan terakhir</small>
+                  <p>Ide proposal skripsi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEM -->
+      <section class="s-problem">
+        <div class="wrap pl">
+          <div class="pl-grid">
+            <div
+              class="pl-tabs"
+              role="tablist"
+              aria-label="Masalah yang dihadapi mahasiswa"
+            >
+              <button
+                class="pl-tab active"
+                data-i="0"
+                role="tab"
+                aria-selected="true"
+              >
+                <i data-lucide="layers"></i
+                ><span
+                  ><b>Informasi tersebar</b
+                  ><small>Catatan dan tugas di banyak aplikasi</small></span
+                >
+              </button>
+              <button
+                class="pl-tab"
+                data-i="1"
+                role="tab"
+                aria-selected="false"
+              >
+                <i data-lucide="calendar-x"></i
+                ><span
+                  ><b>Tenggat terlewat</b
+                  ><small
+                    >Tugas penting terlupakan di tengah minggu</small
+                  ></span
+                >
+              </button>
+              <button
+                class="pl-tab"
+                data-i="2"
+                role="tab"
+                aria-selected="false"
+              >
+                <i data-lucide="battery-low"></i
+                ><span
+                  ><b>Energi cepat habis</b
+                  ><small>Terlalu banyak hal yang harus diingat</small></span
+                >
+              </button>
+            </div>
+            <div class="pl-panel glass">
+              <div class="pl-visual" id="plVisual"></div>
+              <p class="pl-solve" id="plSolve"></p>
+            </div>
+          </div>
+        </div>
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>
+              Terlalu banyak aplikasi,
+              <span class="accent">terlalu sedikit fokus</span>
+            </h2>
+            <p class="lead">
+              Catatan di satu tempat, tugas di tempat lain, jadwal di aplikasi
+              berbeda. Mahasigma hadir untuk merapikan semuanya
+            </p>
+          </div>
+          <div class="problem-grid">
+            <div class="glass rv">
+              <div class="ic"><i data-lucide="layers"></i></div>
+              <h3>Informasi tersebar</h3>
+              <p>
+                Tugas, jadwal, dan catatan tersimpan di banyak aplikasi yang
+                sulit dilacak bersamaan
+              </p>
+            </div>
+            <div class="glass rv d1">
+              <div class="ic"><i data-lucide="calendar-x"></i></div>
+              <h3>Tenggat terlewat</h3>
+              <p>
+                Tanpa pengingat yang tepat, tugas penting mudah terlupakan di
+                tengah minggu
+              </p>
+            </div>
+            <div class="glass rv d2">
+              <div class="ic"><i data-lucide="battery-low"></i></div>
+              <h3>Produktivitas menurun</h3>
+              <p>
+                Terlalu banyak hal yang harus diingat membuat energi belajar
+                cepat habis
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS -->
+      <section class="s-stats">
+        <div class="wrap">
+          <div class="stats-strip rv">
+            <div class="stat">
+              <strong data-count="8">0</strong><span>Fitur inti</span>
+            </div>
+            <div class="stat">
+              <strong data-count="1">0</strong><span>Aplikasi terpadu</span>
+            </div>
+            <div class="stat">
+              <strong data-count="4">0</strong><span>Keunggulan utama</span>
+            </div>
+            <div class="stat">
+              <strong data-count="1">0</strong><span>Asisten AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="fitur" style="padding-top: clamp(24px, 3vw, 40px)">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>
+              Semua yang kamu butuhkan,
+              <span class="accent">saling terhubung</span>
+            </h2>
+            <p class="lead">
+              Delapan fitur inti yang bekerja bersama untuk membuat harimu lebih
+              terarah
+            </p>
+          </div>
+          <div class="bento">
+            <article class="glass bc w feat rv">
+              <span class="tag">01 · Inti</span>
+              <h3>Dashboard Cerdas</h3>
+              <p>
+                Ringkasan tugas, jadwal, dan pengingat terdekat langsung
+                terlihat begitu kamu membuka aplikasi
+              </p>
+              <ul>
+                <li>
+                  <i data-lucide="check"></i>Ringkasan harian dalam sekilas
+                  pandang
+                </li>
+                <li>
+                  <i data-lucide="check"></i>Akses cepat ke fitur yang paling
+                  sering dipakai
+                </li>
+              </ul>
+            </article>
+            <article class="glass bc rv d1">
+              <span class="tag">02</span>
+              <h3>Manajemen Tugas</h3>
+              <p>
+                Kelola tenggat, prioritas, dan status pengerjaan setiap tugas
+              </p>
+            </article>
+            <article class="glass bc rv d1">
+              <span class="tag">03</span>
+              <h3>Jadwal Akademik</h3>
+              <p>Atur jadwal kuliah, kegiatan akademik, dan agenda pribadi</p>
+            </article>
+            <article class="glass bc rv d2">
+              <span class="tag">04</span>
+              <h3>Pengingat Cerdas</h3>
+              <p>
+                Sistem pengingat yang membantu kamu tidak melewatkan aktivitas
+                penting
+              </p>
+            </article>
+            <article class="glass bc rv d2">
+              <span class="tag">05</span>
+              <h3>Alarm Layar Penuh</h3>
+              <p>
+                Pengingat dengan tampilan penuh, sulit diabaikan untuk aktivitas
+                penting
+              </p>
+            </article>
+            <article class="glass bc rv d2">
+              <span class="tag">06</span>
+              <h3>Catatan Pribadi</h3>
+              <p>
+                Simpan catatan, ide, dan informasi penting di ruang pribadimu
+              </p>
+            </article>
+            <article class="glass bc rv">
+              <span class="tag">07</span>
+              <h3>Wawasan Produktivitas</h3>
+              <p>
+                Pantau perkembanganmu dari waktu ke waktu, supaya kamu tahu apa
+                yang berhasil
+              </p>
+            </article>
+            <article class="glass bc full rv d1">
+              <span class="tag">08 · AI</span>
+              <h3>Asisten AI Pintar</h3>
+              <p>
+                Tanyakan apa saja seputar tugas dan jadwal. Dapatkan saran
+                menyusun rencana belajar dan memprioritaskan pekerjaan
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHOWCASE -->
+      <section
+        id="preview"
+        class="s-preview"
+        style="padding-top: clamp(24px, 3vw, 40px)"
+      >
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>
+              Dirancang untuk <span class="accent">rutinitas harianmu</span>
+            </h2>
+          </div>
+
+          <div class="showcase-row rv">
+            <div class="txt">
+              <span class="eyebrow">Kalender Akademik</span>
+              <h3>Kuliah dan agenda pribadi, dalam satu kalender</h3>
+              <p>
+                Lihat jadwal kelas, ujian, dan kegiatan pribadi berdampingan
+                dalam tampilan yang rapi
+              </p>
+              <ul>
+                <li>Jadwal kuliah tersusun rapi per minggu</li>
+                <li>Agenda pribadi tampil berdampingan</li>
+              </ul>
+            </div>
+            <div class="vis">
+              <div class="phone">
+                <div class="screen ss">
+                  <img
+                    src="ss/1.png"
+                    alt="Tampilan kalender akademik Mahasigma"
+                    onerror="this.remove()"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-row rev rv">
+            <div class="txt">
+              <span class="eyebrow">Manajemen Tugas</span>
+              <h3>Tugas tertata dari awal hingga selesai</h3>
+              <p>
+                Kelompokkan tugas berdasarkan status dan prioritas agar tidak
+                ada yang terlewat
+              </p>
+              <ul>
+                <li>Tampilan papan untuk melihat status pengerjaan</li>
+                <li>Penandaan prioritas tinggi, sedang, dan rendah</li>
+              </ul>
+            </div>
+            <div class="vis">
+              <div class="phone">
+                <div class="screen ss">
+                  <img
+                    src="ss/2.png"
+                    alt="Tampilan manajemen tugas Mahasigma"
+                    onerror="this.remove()"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-row rv">
+            <div class="txt">
+              <span class="eyebrow">Asisten AI</span>
+              <h3>Asisten yang memahami konteks kuliahmu</h3>
+              <p>
+                Tanyakan apa saja seputar tugas dan jadwal. Mahasigma memberi
+                saran yang relevan dengan aktivitasmu
+              </p>
+              <ul>
+                <li>Bantuan menyusun rencana belajar</li>
+                <li>Saran pengaturan prioritas tugas</li>
+              </ul>
+            </div>
+            <div class="vis">
+              <div class="phone">
+                <div class="screen ss">
+                  <img
+                    src="ss/3.png"
+                    alt="Tampilan asisten AI Mahasigma"
+                    onerror="this.remove()"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY -->
+      <section id="keunggulan" class="s-why">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="eyebrow">Keunggulan</span>
+            <h2>
+              Lebih sedikit kekacauan,
+              <span class="accent">lebih banyak progres</span>
+            </h2>
+          </div>
+          <div class="compare">
+            <div class="cmp bad rv">
+              <h3><i data-lucide="shuffle"></i>Tanpa Mahasigma</h3>
+              <ul>
+                <li>
+                  <i data-lucide="x"></i>Catatan tersebar di banyak aplikasi
+                </li>
+                <li>
+                  <i data-lucide="x"></i>Lupa tenggat tugas di tengah minggu
+                </li>
+                <li><i data-lucide="x"></i>Jadwal kuliah sulit dilacak</li>
+              </ul>
+            </div>
+            <div class="cmp good rv d1">
+              <h3><i data-lucide="sparkles"></i>Dengan Mahasigma</h3>
+              <ul>
+                <li>
+                  <i data-lucide="check"></i>Satu dashboard untuk seluruh
+                  aktivitas
+                </li>
+                <li>
+                  <i data-lucide="check"></i>Pengingat tepat waktu, termasuk
+                  alarm penuh
+                </li>
+                <li>
+                  <i data-lucide="check"></i>Progres belajar terlihat jelas
+                  setiap hari
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="pillars rv" style="margin-top: 28px">
+            <div class="pillar">
+              <span class="pi"><i data-lucide="layers"></i></span
+              ><span class="n">01</span>
+              <h4>Tanpa pindah aplikasi</h4>
+              <p>Tugas, jadwal, catatan, dan pengingat ada dalam satu tempat</p>
+            </div>
+            <div class="pillar">
+              <span class="pi"><i data-lucide="folder-tree"></i></span
+              ><span class="n">02</span>
+              <h4>Informasi terorganisasi</h4>
+              <p>
+                Setiap data punya tempat yang jelas dan mudah ditemukan kembali
+              </p>
+            </div>
+            <div class="pillar">
+              <span class="pi"><i data-lucide="timer"></i></span
+              ><span class="n">03</span>
+              <h4>Waktu terkelola</h4>
+              <p>
+                Biarkan pengingat menjaga agar tidak ada tenggat yang terlewat
+              </p>
+            </div>
+            <div class="pillar">
+              <span class="pi"><i data-lucide="flame"></i></span
+              ><span class="n">04</span>
+              <h4>Kebiasaan produktif</h4>
+              <p>
+                Rutinitas kecil yang konsisten menjadi langkah besar di akhir
+                semester
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COBA LANGSUNG -->
+      <section id="coba" class="s-demo">
+        <div class="wrap">
+          <div class="demo glass rv">
+            <form class="demo-form" id="demoForm" autocomplete="off">
+              <input
+                id="demoInput"
+                type="text"
+                placeholder="Tulis tugas baru"
+                maxlength="80"
+                aria-label="Tugas baru"
+              />
+              <button class="btn btn-blue" type="submit">Tambah</button>
+            </form>
+            <div class="demo-progress">
+              <div class="demo-bar"><span id="demoBar"></span></div>
+              <small id="demoCount">0 dari 0 selesai</small>
+            </div>
+            <ul class="demo-list" id="demoList"></ul>
+            <p class="demo-empty" id="demoEmpty" hidden>
+              Belum ada tugas. Coba tambahkan satu
+            </p>
+          </div>
+          <div class="glass timer rv">
+            <div class="timer-label">Timer fokus</div>
+            <div class="timer-time" id="timerTime">25:00</div>
+            <div class="timer-label" id="timerLabel" style="margin: 8px 0 18px">
+              Siap mulai
+            </div>
+            <div class="timer-actions">
+              <button class="btn btn-blue" id="timerStart" type="button">
+                Mulai
+              </button>
+              <button class="btn btn-outline" id="timerReset" type="button">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="s-faq">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <span class="eyebrow">FAQ</span>
+            <h2>Pertanyaan <span class="accent">yang sering diajukan</span></h2>
+          </div>
+          <div class="faq-wrap">
+            <div class="faq-item rv">
+              <button class="faq-q" aria-expanded="false">
+                Apa itu Mahasigma?<span class="faq-plus"
+                  ><i data-lucide="plus"></i
+                ></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  Mahasigma adalah aplikasi produktivitas dan asisten AI yang
+                  membantu mahasiswa mengelola tugas, jadwal, catatan, dan
+                  pengingat dalam satu aplikasi
+                </div>
+              </div>
+            </div>
+            <div class="faq-item rv">
+              <button class="faq-q" aria-expanded="false">
+                Apakah Mahasigma hanya untuk mahasiswa?<span class="faq-plus"
+                  ><i data-lucide="plus"></i
+                ></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  Mahasigma dirancang untuk kebutuhan mahasiswa, namun fitur
+                  produktivitas dan pengingatnya juga bermanfaat untuk kebutuhan
+                  personal lainnya
+                </div>
+              </div>
+            </div>
+            <div class="faq-item rv">
+              <button class="faq-q" aria-expanded="false">
+                Apakah Mahasigma gratis?<span class="faq-plus"
+                  ><i data-lucide="plus"></i
+                ></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  Informasi mengenai harga dan model penggunaan akan diumumkan
+                  lebih lanjut. Pantau halaman ini untuk pembaruan terbaru
+                </div>
+              </div>
+            </div>
+            <div class="faq-item rv">
+              <button class="faq-q" aria-expanded="false">
+                Di platform apa Mahasigma tersedia?<span class="faq-plus"
+                  ><i data-lucide="plus"></i
+                ></span>
+              </button>
+              <div class="faq-a">
+                <div>
+                  Saat ini Mahasigma tersedia untuk Android. Kamu bisa
+                  mengunduhnya di <a href="download.html">halaman unduh</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- GALERI SCREENSHOT -->
+      <section class="s-gallery">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>
+              Screenshot <span class="accent">Aplikasi</span
+              ><i data-lucide="images" class="ttl-ic"></i>
+            </h2>
+          </div>
+        </div>
+        <div
+          class="shots"
+          tabindex="0"
+          aria-label="Galeri screenshot Mahasigma"
+        >
+          <figure class="shot">
+            <img
+              src="ss/1.png"
+              alt="Screenshot dashboard Mahasigma"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+          <figure class="shot">
+            <img
+              src="ss/2.png"
+              alt="Screenshot manajemen tugas"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+          <figure class="shot">
+            <img
+              src="ss/3.png"
+              alt="Screenshot kalender akademik"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+          <figure class="shot">
+            <img
+              src="ss/4.png"
+              alt="Screenshot pengingat cerdas"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+          <figure class="shot">
+            <img
+              src="ss/5.png"
+              alt="Screenshot asisten AI"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+          <figure class="shot">
+            <img
+              src="ss/6.png"
+              alt="Screenshot alarm layar penuh"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+          <figure class="shot">
+            <img
+              src="ss/7.png"
+              alt="Screenshot tambahan Mahasigma"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- REVIEWS -->
+      <section class="s-reviews">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2 class="orbit-title">
+              Review <span class="accent">Pengguna</span>
+              <span class="orbit" aria-hidden="true">
+                <span class="os"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8z"
+                    /></svg
+                ></span>
+                <span class="os" style="animation-delay: -1.6s"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8z"
+                    /></svg
+                ></span>
+                <span class="os" style="animation-delay: -3.2s"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8z"
+                    /></svg
+                ></span>
+              </span>
+            </h2>
+          </div>
+          <div class="rating-summary rv" aria-label="Ringkasan rating">
+            <div class="rating-score">
+              <div class="num" id="avgScore">0</div>
+              <div class="stars lg" id="avgStars" aria-hidden="true"></div>
+              <div class="out">dari 5 · berdasarkan ulasan</div>
+            </div>
+            <div class="rating-bars" id="ratingBars" role="list"></div>
+          </div>
+
+          <div class="review-grid">
+            <article class="rcard rv" data-rating="5">
+              <div class="rcard-head">
+                <div class="r-avatar">AD</div>
+                <div>
+                  <div class="r-name">Aulia D.</div>
+                  <div class="r-meta">Mahasiswi Teknik Informatika</div>
+                </div>
+              </div>
+              <div
+                class="stars"
+                data-stars="5"
+                aria-label="Rating 5 dari 5"
+              ></div>
+              <p class="quote">
+                "Jadwal kuliah dan tenggat tugas akhirnya bisa dilihat di satu
+                layar. Saya tidak perlu lagi membuka tiga aplikasi berbeda
+                setiap pagi."
+              </p>
+              <span class="r-tag">Manajemen Tugas</span>
+            </article>
+            <article class="rcard rv d1" data-rating="5">
+              <div class="rcard-head">
+                <div class="r-avatar b">FR</div>
+                <div>
+                  <div class="r-name">Farhan R.</div>
+                  <div class="r-meta">Mahasiswa Manajemen</div>
+                </div>
+              </div>
+              <div
+                class="stars"
+                data-stars="5"
+                aria-label="Rating 5 dari 5"
+              ></div>
+              <p class="quote">
+                "Fitur alarm layar penuh sangat membantu. Pengingat kelas pagi
+                yang dulu sering terlewat sekarang tidak pernah lagi."
+              </p>
+              <span class="r-tag">Alarm Layar Penuh</span>
+            </article>
+            <article class="rcard rv d2" data-rating="4">
+              <div class="rcard-head">
+                <div class="r-avatar c">NS</div>
+                <div>
+                  <div class="r-name">Nadia S.</div>
+                  <div class="r-meta">Mahasiswi Kedokteran</div>
+                </div>
+              </div>
+              <div
+                class="stars"
+                data-stars="4"
+                aria-label="Rating 4 dari 5"
+              ></div>
+              <p class="quote">
+                "Tampilan dashboard-nya rapi dan mudah dipahami. Menurut saya
+                tampilan catatan masih bisa dikembangkan lagi, tetapi secara
+                keseluruhan sangat membantu."
+              </p>
+              <span class="r-tag">Dashboard Cerdas</span>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- CTA UNDUH -->
+      <section
+        style="padding: clamp(40px, 5vw, 64px) 0 clamp(72px, 9vw, 110px)"
+      >
+        <div class="wrap">
+          <div class="cta-box rv">
+            <div class="cta-tag"><i data-lucide="smartphone"></i> Android</div>
+            <h2>Jadikan kehidupan kuliahmu lebih cerdas</h2>
+            <p>
+              Mulai atur perjalanan akademikmu bersama Mahasigma. Semua yang
+              kamu butuhkan untuk tetap produktif, dalam satu tempat
+            </p>
+            <a href="download.html" class="btn btn-white"
+              ><i data-lucide="download"></i> Unduh Mahasigma untuk Android</a
+            >
+            <div class="cta-meta">
+              <i data-lucide="package"></i> Aplikasi Android · Unduh APK
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="s-dev" id="pengembang">
+        <div class="wrap">
+          <div class="sec-head rv">
+            <h2>
+              Tim <span class="accent">Pengembang </span>
+            </h2>
+          </div>
+        </div>
+        <div class="dev-view">
+          <div
+            class="dev-track"
+            id="devTrack"
+            tabindex="0"
+            aria-label="Daftar pengembang Mahasigma"
+          >
+            <article class="dev-card">
+              <div class="dev-photo"><i data-lucide="user"></i></div>
+              <h3>Ariel Timotius Sudjana</h3>
+              <span class="dev-role">Peran</span>
+              <p>Developer Aplikasi Mahasigma.</p>
+              <div class="dev-links">
+                <a href="#" aria-label="Kode"><i data-lucide="code"></i></a
+                ><a href="#" aria-label="Email"><i data-lucide="mail"></i></a>
+              </div>
+            </article>
+            <article class="dev-card">
+              <div class="dev-photo"><i data-lucide="user"></i></div>
+              <h3>M. JEFRI</h3>
+              <span class="dev-role">Peran</span>
+              <p>Developer Website Mahasigma.</p>
+              <div class="dev-links">
+                <a href="#" aria-label="Kode"><i data-lucide="code"></i></a
+                ><a href="#" aria-label="Email"><i data-lucide="mail"></i></a>
+              </div>
+            </article>
+            <article class="dev-card">
+              <div class="dev-photo"><i data-lucide="user"></i></div>
+              <h3>Abdul Khalid</h3>
+              <span class="dev-role">Peran</span>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore magna aliqua
+              </p>
+              <div class="dev-links">
+                <a href="#" aria-label="Kode"><i data-lucide="code"></i></a
+                ><a href="#" aria-label="Email"><i data-lucide="mail"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="f-grid">
+          <div>
+            <a href="index.html" class="logo"
+              ><span class="logo-mark"><i data-lucide="sparkles"></i></span
+              >Mahasigma</a
+            >
+            <p>
+              Aplikasi produktivitas dan asisten AI untuk membantu mahasiswa
+              mengelola kehidupan kuliah dengan lebih terorganisasi
+            </p>
+          </div>
+          <div>
+            <h5>Navigasi</h5>
+            <ul>
+              <li><a href="#fitur">Fitur</a></li>
+              <li><a href="#keunggulan">Keunggulan</a></li>
+              <li><a href="#preview">Preview</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Unduh</h5>
+            <ul>
+              <li><a href="download.html">Halaman Unduh</a></li>
+              <li><a href="download.html">Android · APK</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-bottom">
+          <span
+            >© <span id="yr">2026</span> Mahasigma. Semua hak dilindungi</span
+          >
+          <span>Satu Aplikasi, Kehidupan Mahasiswa Lebih Cerdas</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        function icons() {
+          if (window.lucide) lucide.createIcons();
+        }
+        icons();
+        window.addEventListener("load", icons);
+        document.getElementById("yr").textContent = new Date().getFullYear();
+
+        var nav = document.getElementById("nav");
+        var onScroll = function () {
+          nav.classList.toggle("scrolled", window.scrollY > 20);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        var burger = document.getElementById("burger"),
+          mm = document.getElementById("mmenu");
+        function setMenu(open) {
+          mm.classList.toggle("open", open);
+          burger.setAttribute("aria-expanded", String(open));
+          burger.innerHTML =
+            '<i data-lucide="' + (open ? "x" : "menu") + '"></i>';
+          icons();
+        }
+        burger.addEventListener("click", function () {
+          setMenu(!mm.classList.contains("open"));
+        });
+        mm.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            setMenu(false);
+          });
+        });
+
+        var spy = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting)
+                document.querySelectorAll(".links a").forEach(function (l) {
+                  l.classList.toggle(
+                    "active",
+                    l.getAttribute("href") === "#" + e.target.id,
+                  );
+                });
+            });
+          },
+          { rootMargin: "-45% 0px -50% 0px" },
+        );
+        ["fitur", "keunggulan", "preview", "faq"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) spy.observe(el);
+        });
+
+        var rv = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in");
+                rv.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        document.querySelectorAll(".rv").forEach(function (el) {
+          rv.observe(el);
+        });
+
+        document.querySelectorAll(".faq-item").forEach(function (item) {
+          var btn = item.querySelector(".faq-q"),
+            panel = item.querySelector(".faq-a");
+          btn.addEventListener("click", function () {
+            var open = item.classList.contains("open");
+            document.querySelectorAll(".faq-item.open").forEach(function (o) {
+              if (o !== item) {
+                o.classList.remove("open");
+                o.querySelector(".faq-a").style.maxHeight = null;
+                o.querySelector(".faq-q").setAttribute(
+                  "aria-expanded",
+                  "false",
+                );
+              }
+            });
+            item.classList.toggle("open", !open);
+            btn.setAttribute("aria-expanded", String(!open));
+            panel.style.maxHeight = open ? null : panel.scrollHeight + "px";
+          });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var tasks = [
+          { t: "Laporan praktikum kimia", d: false },
+          { t: "Baca bab 4 statistika", d: true },
+        ];
+        var list = document.getElementById("demoList");
+        var bar = document.getElementById("demoBar");
+        var count = document.getElementById("demoCount");
+        var empty = document.getElementById("demoEmpty");
+        var form = document.getElementById("demoForm");
+        var input = document.getElementById("demoInput");
+
+        function render() {
+          list.textContent = "";
+          tasks.forEach(function (task, i) {
+            var li = document.createElement("li");
+            if (task.d) li.className = "done";
+
+            var check = document.createElement("button");
+            check.className = "demo-check";
+            check.setAttribute(
+              "aria-label",
+              task.d ? "Tandai belum selesai" : "Tandai selesai",
+            );
+            if (task.d) check.innerHTML = '<i data-lucide="check"></i>';
+            check.addEventListener("click", function () {
+              task.d = !task.d;
+              render();
+            });
+
+            var text = document.createElement("span");
+            text.className = "demo-text";
+            text.textContent = task.t;
+
+            var del = document.createElement("button");
+            del.className = "demo-del";
+            del.textContent = "Hapus";
+            del.addEventListener("click", function () {
+              tasks.splice(i, 1);
+              render();
+            });
+
+            li.appendChild(check);
+            li.appendChild(text);
+            li.appendChild(del);
+            list.appendChild(li);
+          });
+
+          var done = tasks.filter(function (t) {
+            return t.d;
+          }).length;
+          var pct = tasks.length ? Math.round((done / tasks.length) * 100) : 0;
+          bar.style.width = pct + "%";
+          count.textContent = done + " dari " + tasks.length + " selesai";
+          empty.hidden = tasks.length > 0;
+          if (window.lucide) lucide.createIcons();
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var value = input.value.trim();
+          if (!value) return;
+          tasks.push({ t: value, d: false });
+          input.value = "";
+          render();
+        });
+
+        render();
+      })();
+    </script>
+    <script>
+      (function () {
+        // Bintang rating
+        var starPath =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.94 6 6.56.95-4.75 4.63 1.12 6.54L12 17.6l-5.87 3.02 1.12-6.54L2.5 9.45l6.56-.95z" stroke-linejoin="round"/></svg>';
+        function starsHtml(n) {
+          var out = "";
+          for (var i = 1; i <= 5; i++)
+            out +=
+              i <= n ? starPath : '<span class="empty">' + starPath + "</span>";
+          return out;
+        }
+        document.querySelectorAll("[data-stars]").forEach(function (el) {
+          el.innerHTML = starsHtml(parseInt(el.getAttribute("data-stars"), 10));
+        });
+
+        // Ringkasan rating dihitung dari kartu review
+        var cards = document.querySelectorAll(".rcard[data-rating]");
+        var counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+          sum = 0;
+        cards.forEach(function (c) {
+          var r = parseInt(c.getAttribute("data-rating"), 10);
+          counts[r]++;
+          sum += r;
+        });
+        var avg = cards.length ? sum / cards.length : 0;
+        document.getElementById("avgScore").textContent = avg.toFixed(1);
+        document.getElementById("avgStars").innerHTML = starsHtml(
+          Math.round(avg),
+        );
+
+        var barsEl = document.getElementById("ratingBars"),
+          html = "";
+        for (var s = 5; s >= 1; s--) {
+          var pct = cards.length
+            ? Math.round((counts[s] / cards.length) * 100)
+            : 0;
+          html +=
+            '<div class="rb-row" role="listitem"><span>' +
+            s +
+            " bintang</span>" +
+            '<span class="rb-track"><span class="rb-fill" data-w="' +
+            pct +
+            '"></span></span>' +
+            '<span class="rb-pct">' +
+            pct +
+            "%</span></div>";
+        }
+        barsEl.innerHTML = html;
+        var fillObs = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                barsEl.querySelectorAll(".rb-fill").forEach(function (f) {
+                  f.style.width = f.getAttribute("data-w") + "%";
+                });
+                fillObs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.3 },
+        );
+        fillObs.observe(barsEl);
+
+        // Angka statistik naik saat terlihat
+        var countObs = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              var el = e.target,
+                target = parseInt(el.getAttribute("data-count"), 10),
+                start = null;
+              function step(ts) {
+                if (!start) start = ts;
+                var p = Math.min((ts - start) / 900, 1);
+                el.textContent = Math.round(target * p);
+                if (p < 1) requestAnimationFrame(step);
+              }
+              requestAnimationFrame(step);
+              countObs.unobserve(el);
+            });
+          },
+          { threshold: 0.5 },
+        );
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+          countObs.observe(el);
+        });
+
+        // Timer fokus 25 menit
+        var total = 25 * 60,
+          left = total,
+          timer = null;
+        var timeEl = document.getElementById("timerTime"),
+          labelEl = document.getElementById("timerLabel");
+        var startBtn = document.getElementById("timerStart");
+        function fmt(s) {
+          return (
+            String(Math.floor(s / 60)).padStart(2, "0") +
+            ":" +
+            String(s % 60).padStart(2, "0")
+          );
+        }
+        function draw() {
+          timeEl.textContent = fmt(left);
+        }
+        startBtn.addEventListener("click", function () {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+            startBtn.textContent = "Lanjut";
+            labelEl.textContent = "Dijeda";
+          } else {
+            labelEl.textContent = "Fokus";
+            startBtn.textContent = "Jeda";
+            timer = setInterval(function () {
+              left--;
+              draw();
+              if (left <= 0) {
+                clearInterval(timer);
+                timer = null;
+                left = total;
+                labelEl.textContent = "Waktunya istirahat";
+                startBtn.textContent = "Mulai";
+              }
+            }, 1000);
+          }
+        });
+        document
+          .getElementById("timerReset")
+          .addEventListener("click", function () {
+            clearInterval(timer);
+            timer = null;
+            left = total;
+            draw();
+            labelEl.textContent = "Siap mulai";
+            startBtn.textContent = "Mulai";
+          });
+      })();
+    </script>
+    <script>
+      (function () {
+        var items = [
+          {
+            render: function () {
+              return ["Catatan", "Tugas", "Jadwal", "Pengingat", "Kalender"]
+                .map(function (n) {
+                  return '<span class="app-chip">' + n + "</span>";
+                })
+                .join("");
+            },
+            solve: "Mahasigma menyatukan semuanya dalam satu ruang kerja",
+          },
+          {
+            render: function () {
+              var days = ["Sen", "Sel", "Rab", "Kam", "Jum"];
+              return (
+                '<div class="week">' +
+                days
+                  .map(function (d, i) {
+                    return (
+                      '<div class="day' +
+                      (i === 2 ? " miss" : "") +
+                      '">' +
+                      d +
+                      (i === 2 ? "<b>Tenggat</b>" : "") +
+                      "</div>"
+                    );
+                  })
+                  .join("") +
+                "</div>"
+              );
+            },
+            solve:
+              "Pengingat muncul sebelum tenggat, jadi tugas tidak terlewat",
+          },
+          {
+            render: function () {
+              return '<div class="energy"><div class="energy-label"><span>Energi belajar</span><span id="enLabel">20%</span></div><div class="energy-track"><div class="energy-fill" id="enFill"></div></div></div>';
+            },
+            solve: "Dashboard ringkas mengurangi beban mengingat hal-hal kecil",
+          },
+        ];
+        var visual = document.getElementById("plVisual"),
+          solve = document.getElementById("plSolve");
+        var tabs = document.querySelectorAll(".pl-tab"),
+          current = 0,
+          timer = null;
+
+        function show(i) {
+          current = i;
+          tabs.forEach(function (t, k) {
+            t.classList.toggle("active", k === i);
+            t.setAttribute("aria-selected", String(k === i));
+          });
+          visual.classList.add("fade");
+          setTimeout(function () {
+            visual.innerHTML = items[i].render();
+            solve.textContent = items[i].solve;
+            visual.classList.remove("fade");
+            if (i === 2) {
+              setTimeout(function () {
+                var fill = document.getElementById("enFill"),
+                  lbl = document.getElementById("enLabel");
+                if (fill) {
+                  fill.style.width = "20%";
+                }
+                if (lbl) {
+                  lbl.textContent = "20%";
+                }
+              }, 60);
+            }
+            if (window.lucide) lucide.createIcons();
+          }, 250);
+        }
+        function next() {
+          show((current + 1) % items.length);
+        }
+        function start() {
+          timer = setInterval(next, 4500);
+        }
+        function stop() {
+          clearInterval(timer);
+          timer = null;
+        }
+
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () {
+            stop();
+            show(parseInt(t.getAttribute("data-i"), 10));
+            start();
+          });
+        });
+        var panel = document.querySelector(".pl-panel");
+        panel.addEventListener("mouseenter", stop);
+        panel.addEventListener("mouseleave", start);
+
+        show(0);
+        start();
+      })();
+    </script>
+    <script>
+      (function () {
+        var icons = {
+          "Dashboard Cerdas": "layout-dashboard",
+          "Manajemen Tugas": "check-square",
+          "Jadwal Akademik": "calendar-days",
+          "Pengingat Cerdas": "bell-ring",
+          "Alarm Layar Penuh": "alarm-clock",
+          "Catatan Pribadi": "notebook-pen",
+          "Wawasan Produktivitas": "line-chart",
+          "Asisten AI Pintar": "bot",
+        };
+        document.querySelectorAll("#fitur .bc").forEach(function (card) {
+          var name = icons[card.querySelector("h3").textContent.trim()];
+          if (!name) return;
+          var fi = document.createElement("span");
+          fi.className = "fi";
+          fi.innerHTML = '<i data-lucide="' + name + '"></i>';
+          card.insertBefore(fi, card.firstChild);
+        });
+        window.addEventListener("load", function () {
+          if (window.lucide) lucide.createIcons();
+        });
+      })();
+    </script>
+    <script>
+      /* Galeri screenshot: kartu muncul bertahap, progres geser, dan geser dengan mouse */
+      (function () {
+        var shots = document.querySelector(".shots");
+        if (!shots) return;
+        var cards = shots.querySelectorAll(".shot");
+        cards.forEach(function (c, i) {
+          c.classList.add("rv");
+          if (i) c.classList.add("d" + Math.min(i, 4));
+        });
+        var io = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                cards.forEach(function (c, i) {
+                  setTimeout(function () {
+                    c.classList.add("in");
+                  }, i * 110);
+                });
+                io.disconnect();
+              }
+            });
+          },
+          { threshold: 0.15 },
+        );
+        io.observe(shots);
+
+        var down = false,
+          startX = 0,
+          startLeft = 0,
+          moved = false;
+        shots.addEventListener("pointerdown", function (e) {
+          if (e.pointerType !== "mouse") return;
+          down = true;
+          moved = false;
+          startX = e.clientX;
+          startLeft = shots.scrollLeft;
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!down) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 4) {
+            moved = true;
+            shots.classList.add("dragging");
+          }
+          shots.scrollLeft = startLeft - dx;
+        });
+        window.addEventListener("pointerup", function () {
+          if (!down) return;
+          down = false;
+          shots.classList.remove("dragging");
+        });
+      })();
+    </script>
+    <script>
+      /* Tim pengembang: geser otomatis ke samping setiap 2 detik, berulang tanpa henti */
+      (function () {
+        var t = document.getElementById("devTrack");
+        if (!t) return;
+        var cards = t.querySelectorAll(".dev-card");
+        var view = t.parentElement;
+        var n = cards.length;
+        var k = 0,
+          paused = false;
+
+        // Satu kartu di tengah (jelas), dua kartu di kiri dan kanan (setengah terlihat, buram, transparan).
+        // Setiap 2 detik kartu di tengah bergeser ke samping, dan kartu di belakang bergantian maju ke tengah.
+        function place() {
+          var cw = cards[0].offsetWidth;
+          var sx = cw * 0.8;
+          cards.forEach(function (c, i) {
+            var p = (((i - k) % n) + n) % n; // 0 = tengah, 1 = kanan, 2 = kiri
+            var x = p === 0 ? 0 : p === 1 ? sx : -sx;
+            var s = p === 0 ? 1 : 0.84;
+            c.style.transform = "translateX(" + x + "px) scale(" + s + ")";
+            c.style.zIndex = p === 0 ? 3 : 1;
+            c.classList.toggle("is-active", p === 0);
+            c.classList.toggle("is-side", p !== 0);
+          });
+        }
+        place();
+        window.addEventListener("resize", place);
+
+        setInterval(function () {
+          if (paused) return;
+          k = (k + 1) % n;
+          place();
+        }, 2000);
+
+        view.addEventListener("mouseenter", function () {
+          paused = true;
+        });
+        view.addEventListener("mouseleave", function () {
+          paused = false;
+        });
+        view.addEventListener("focusin", function () {
+          paused = true;
+        });
+        view.addEventListener("focusout", function () {
+          paused = false;
+        });
+        view.addEventListener(
+          "touchstart",
+          function () {
+            paused = true;
+          },
+          { passive: true },
+        );
+        view.addEventListener("touchend", function () {
+          setTimeout(function () {
+            paused = false;
+          }, 3000);
+        });
+      })();
+    </script>
+  </body>
+</html>
