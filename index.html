@@ -961,7 +961,7 @@
     </style>
   </head>
   <body>
-    <header class="nav" id="nav">
+    <header class="nav nav-auto" id="nav">
       <div class="wrap nav-in">
         <a href="index.html" class="logo" aria-label="Mahasigma beranda">
           <span class="logo-mark"><i data-lucide="sparkles"></i></span>Mahasigma
@@ -999,9 +999,21 @@
       <a href="download.html" class="btn btn-blue">Unduh Aplikasi</a>
     </div>
 
+    <a
+      href="index.html"
+      class="logo brand-float"
+      id="brandFloat"
+      aria-hidden="true"
+      tabindex="-1"
+      ><span class="logo-mark"><i data-lucide="sparkles"></i></span>Mahasigma</a
+    >
+
     <main>
       <!-- HERO -->
       <section class="hero">
+        <a href="#fitur" class="hero-cue" aria-label="Jelajahi fitur"
+          ><span>Jelajahi Fitur</span><i data-lucide="chevrons-down"></i
+        ></a>
         <div class="wrap hero-grid">
           <div class="rv">
             <h1>
@@ -1016,8 +1028,10 @@
               <a href="download.html" class="btn btn-blue"
                 ><i data-lucide="download"></i> Unduh untuk Android</a
               >
-              <a href="#fitur" class="btn btn-outline"
-                ><i data-lucide="arrow-down"></i> Jelajahi Fitur</a
+              <span class="act-sep" aria-hidden="true"></span>
+              <span class="brand-slot" id="leadSlot" aria-hidden="true"
+                ><span class="logo-mark"><i data-lucide="sparkles"></i></span
+                >Mahasigma</span
               >
             </div>
             <div class="hero-stats">
@@ -1745,7 +1759,8 @@
         <div class="wrap">
           <div class="sec-head rv">
             <h2>
-              Tim <span class="accent">Pengembang </span>
+              Tim <span class="accent">Pengembang</span
+              ><i data-lucide="users" class="ttl-ic"></i>
             </h2>
           </div>
         </div>
@@ -1758,9 +1773,9 @@
           >
             <article class="dev-card">
               <div class="dev-photo"><i data-lucide="user"></i></div>
-              <h3>Ariel Timotius Sudjana</h3>
+              <h3>Nama Pengembang 1</h3>
               <span class="dev-role">Peran</span>
-              <p>Developer Aplikasi Mahasigma.</p>
+              <p>Tuliskan kontribusi singkat pengembang ini pada Mahasigma.</p>
               <div class="dev-links">
                 <a href="#" aria-label="Kode"><i data-lucide="code"></i></a
                 ><a href="#" aria-label="Email"><i data-lucide="mail"></i></a>
@@ -1768,9 +1783,9 @@
             </article>
             <article class="dev-card">
               <div class="dev-photo"><i data-lucide="user"></i></div>
-              <h3>M. JEFRI</h3>
+              <h3>Nama Pengembang 2</h3>
               <span class="dev-role">Peran</span>
-              <p>Developer Website Mahasigma.</p>
+              <p>Tuliskan kontribusi singkat pengembang ini pada Mahasigma.</p>
               <div class="dev-links">
                 <a href="#" aria-label="Kode"><i data-lucide="code"></i></a
                 ><a href="#" aria-label="Email"><i data-lucide="mail"></i></a>
@@ -1778,12 +1793,9 @@
             </article>
             <article class="dev-card">
               <div class="dev-photo"><i data-lucide="user"></i></div>
-              <h3>Abdul Khalid</h3>
+              <h3>Nama Pengembang 3</h3>
               <span class="dev-role">Peran</span>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                eiusmod tempor incididunt ut labore et dolore magna aliqua
-              </p>
+              <p>Tuliskan kontribusi singkat pengembang ini pada Mahasigma.</p>
               <div class="dev-links">
                 <a href="#" aria-label="Kode"><i data-lucide="code"></i></a
                 ><a href="#" aria-label="Email"><i data-lucide="mail"></i></a>
@@ -2372,6 +2384,66 @@
             paused = false;
           }, 3000);
         });
+      })();
+    </script>
+    <script>
+      /* Logo: dari teks hero turun ke navbar saat discroll, dan kembali ke navbar dengan halus */
+      (function () {
+        var float = document.getElementById("brandFloat");
+        var slot = document.getElementById("leadSlot");
+        var navLogo = document.querySelector(".nav .logo");
+        var hero = document.querySelector(".hero");
+        if (!float || !slot || !navLogo || !hero) return;
+
+        function lerp(a, b, t) {
+          return a + (b - a) * t;
+        }
+        var nav = document.getElementById("nav");
+        function update() {
+          var y = window.scrollY;
+          nav.classList.toggle("show", y > 40); // navbar turun dari atas setelah discroll
+          var range = Math.max(160, hero.offsetHeight * 0.55);
+          var p = Math.min(1, Math.max(0, y / range));
+          var e = p * p * (3 - 2 * p); // easing halus
+
+          var s = slot.getBoundingClientRect();
+          var n = navLogo.getBoundingClientRect();
+          var startScaleLocal = s.height / n.height;
+          // Logo di hero dipusatkan di dalam kotaknya agar seimbang dengan tombol di sebelahnya
+          var contentW = n.width * startScaleLocal;
+          s = {
+            left: s.left + Math.max(0, (s.width - contentW) / 2),
+            top: s.top,
+            height: s.height,
+            width: contentW,
+          };
+          // Posisi tujuan dihitung seolah navbar sudah tampil penuh
+          var navOff = nav.classList.contains("show") ? 0 : nav.offsetHeight;
+          n = { left: n.left, top: n.top + navOff, height: n.height };
+          var startScale = s.height / n.height; // ukuran awal mengikuti tinggi slot di hero
+          var x = lerp(s.left, n.left, e);
+          var yy = lerp(s.top, n.top, e);
+          var sc = lerp(startScale, 1, e);
+
+          float.style.transform =
+            "translate(" + x + "px," + yy + "px) scale(" + sc + ")";
+          // Hanya satu logo yang terlihat: logo yang terbang, lalu diganti logo di navbar saat sampai
+          var arrived = e >= 0.999;
+          float.style.opacity = arrived ? "0" : "1";
+          navLogo.style.opacity = arrived ? "1" : "0";
+        }
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        window.addEventListener("load", update);
+        if (document.fonts && document.fonts.ready)
+          document.fonts.ready.then(update); // posisi dihitung ulang setelah font siap
+        // Posisi diperbarui terus saat animasi kemunculan (.rv) masih berjalan di hero
+        var frames = 0;
+        (function tick() {
+          update();
+          if (++frames < 120) requestAnimationFrame(tick);
+        })();
       })();
     </script>
   </body>
