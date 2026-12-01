@@ -1393,6 +1393,11 @@ main > section + section::after {
   .pillar:last-child {
     border-bottom: none;
   }
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
   .hero-actions .btn {
     width: 100%;
   }
@@ -1530,38 +1535,12 @@ body {
     font-size: 12px;
   }
   .hero-actions {
-    display: grid;
-    grid-template-columns: 1fr 1px 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 12px;
-    align-items: center;
-    justify-items: stretch;
   }
-  .hero-actions .btn {
-    box-sizing: border-box;
+    hero-actions .btn {
     width: 100%;
-    height: 44px;
-    min-height: 44px;
-    padding: 0 8px;
-    font-size: 13px;
-    justify-content: center;
-    white-space: nowrap;
-    margin: 0;
-  }
-  .hero-actions .brand-slot {
-    width: 100%;
-    height: 44px;
-    font-size: 13px;
-    gap: 8px;
-    margin: 0;
-    padding-left: 0;
-    justify-content: center;
-  }
-  .hero-actions .act-sep {
-    display: block;
-    width: 1px;
-    height: 28px;
-    background: var(--glass-b);
-    justify-self: center;
   }
   .logo-mark {
     width: 32px;
@@ -1595,42 +1574,6 @@ body {
   }
 }
 
-/* Logo yang berpindah dari teks hero ke navbar saat discroll */
-/* Navbar di halaman utama tersembunyi di atas, lalu turun saat discroll */
-.nav.nav-auto {
-  transform: translateY(-100%);
-  opacity: 0;
-  transition:
-    transform 0.6s var(--ease),
-    opacity 0.5s ease,
-    background 0.4s,
-    border-color 0.4s;
-}
-.nav.nav-auto.show {
-  transform: none;
-  opacity: 1;
-}
-.brand-float {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 101;
-  transform-origin: 0 0;
-  pointer-events: none;
-  color: #fff;
-  white-space: nowrap;
-  will-change: transform, opacity;
-}
-.brand-slot {
-  visibility: hidden;
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  font-weight: 800;
-  font-size: 26px;
-  letter-spacing: -0.02em;
-  height: 50px;
-}
 .hero {
   position: relative;
 }
@@ -1668,12 +1611,6 @@ body {
     transform: translateY(5px);
   }
 }
-.nav .logo {
-  opacity: 0;
-}
-.act-sep {
-  display: none;
-}
 
 /* Tim pengembang: 3 kartu, kartu di tengah menyala dan timbul bergantian */
 .s-dev {
@@ -1701,12 +1638,7 @@ body {
   position: relative;
   z-index: 1;
 }
-.dev-view {
-  position: relative;
-  height: 500px;
-  perspective: 1200px;
-  z-index: 1;
-}
+
 .dev-track {
   position: absolute;
   inset: 0;
@@ -1837,4 +1769,83 @@ body {
     width: 104px;
     height: 104px;
   }
+}
+
+.brand-float {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 101;
+  transform-origin: 0 0;
+  pointer-events: none;
+  color: var(--blue-l);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+.hero-brand {
+  display: inline-block;
+}
+
+/* Ruang kosong di navbar sebagai tujuan animasi, tidak terlihat */
+#navBrandText {
+  visibility: hidden;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-brand {
+  display: inline-block;
+  font-size: clamp(56px, 8vw, 104px);
+  color: var(--blue-l);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* Tim pengembang: kartu tampil penuh, tidak terpotong */
+.s-dev {
+  overflow: visible;
+  padding: clamp(40px, 5vw, 64px) 0 clamp(56px, 6vw, 80px);
+}
+.s-dev .dev-view {
+  height: 520px;
+  overflow: visible;
+}
+.s-dev .dev-track {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.s-dev .dev-card {
+  top: 50%;
+  margin-top: -210px;
+}
+@media (max-width: 600px) {
+  .s-dev .dev-view {
+    height: 480px;
+  }
+  .s-dev .dev-card {
+    margin-top: -200px;
+  }
+}
+
+/* Teks logo di navbar berada tepat di tengah vertikal */
+.nav .nav-in {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav .logo {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  line-height: 1;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+#navBrandText {
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(0);
 }
